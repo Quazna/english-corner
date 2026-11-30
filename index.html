@@ -16,6 +16,8 @@
     .face.back{transform:none;opacity:0;visibility:hidden}
     .flashcard.flipped .face.front{opacity:0;visibility:hidden}
     .flashcard.flipped .face.back{opacity:1;visibility:visible}
+    .sound-control{position:absolute;right:20px;bottom:18px;z-index:2;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fffefa;color:var(--coral-dark);font-size:18px;box-shadow:0 2px 8px #453b2510}
+    .sound-control:hover{background:#fbefeb;border-color:#e8a195}
     .meaning-label,.example-label{display:block;text-transform:uppercase;letter-spacing:1.2px;font-size:10px;font-weight:700;color:#b3aa9a;margin-bottom:8px}
     @media(max-width:800px){.topbar{height:62px;padding:0 17px;gap:11px}.brand{font-size:15px}.top-label,.top-sep{display:none}.layout{display:block;min-height:calc(100vh - 62px)}.sidebar{position:fixed;z-index:8;inset:62px auto 0 0;width:min(300px,85vw);transform:translateX(-105%);transition:transform .25s;box-shadow:12px 0 40px #2d271c10}.sidebar.visible{transform:translateX(0)}.sidebar-close{display:block}.main{padding:22px 16px 38px}.session-head{margin-bottom:15px}.flashcard{min-height:min(58vh,410px);padding:25px}.face{padding:28px 25px}.word{font-size:clamp(40px,11vw,60px)}.translation{font-size:28px}.card-tools{right:13px;bottom:13px}.card-hint{bottom:17px}.nav-row{gap:7px}.nav-btn{height:44px;font-size:12px}.kbd{display:none}.streak{padding:8px 10px;font-size:12px}.avatar{width:32px;height:32px}}
     @media(max-width:390px){.session-actions .subtle-btn{padding:8px 9px}.topbar{padding:0 12px}.brand-mark{width:34px;height:34px}.nav-btn{font-size:11px}.main{padding-left:12px;padding-right:12px}}
@@ -37,82 +39,9 @@
     </div>
   </div>
   <div class="toast" id="toast"></div>
+  <script src="data.js"></script>
   <script>
-    const decks=[
-      {title:'Nền tảng ngữ pháp',lessons:[
-        {name:'Từ loại cơ bản',cards:[
-          ['Danh từ','Noun','Từ chỉ người, địa điểm, sự vật hoặc ý tưởng.','Knowledge is important.','Kiến thức rất quan trọng.'],
-          ['Đại từ','Pronoun','Từ dùng thay cho danh từ để tránh lặp lại.','They are waiting outside.','Họ đang đợi ở bên ngoài.'],
-          ['Động từ','Verb','Từ chỉ hành động, trạng thái hoặc quá trình.','The children play in the park.','Bọn trẻ chơi trong công viên.'],
-          ['Tính từ','Adjective','Từ miêu tả đặc điểm hoặc tính chất của danh từ; thường đứng trước danh từ hoặc sau động từ liên kết.','She is happy with her new job.','Cô ấy vui với công việc mới.'],
-          ['Trạng từ','Adverb','Từ bổ nghĩa cho động từ, tính từ hoặc cả câu.','He speaks English fluently.','Anh ấy nói tiếng Anh trôi chảy.'],
-          ['Giới từ','Preposition','Từ thể hiện quan hệ về vị trí, thời gian, hướng hoặc mối liên hệ giữa các thành phần.','The book is on the table.','Quyển sách ở trên bàn.'],
-          ['Liên từ','Conjunction','Từ nối các từ, cụm từ hoặc mệnh đề.','I was tired, but I finished my work.','Tôi mệt, nhưng vẫn hoàn thành công việc.']
-        ]},
-        {name:'Cấu trúc câu cơ bản',cards:[
-          ['Chủ ngữ + Động từ + Tân ngữ','S + V + O','Trật tự câu cơ bản: người/vật thực hiện hành động + hành động + đối tượng chịu tác động.','They watch movies.','Họ xem phim.'],
-          ['Chủ ngữ + Động từ liên kết + Bổ ngữ','S + Linking Verb + Complement','Động từ liên kết như be, seem, become nối chủ ngữ với danh từ hoặc tính từ bổ nghĩa.','He is a teacher.','Anh ấy là giáo viên.'],
-          ['Trạng từ chỉ cách thức','Adverb of manner','Thường đứng sau động từ hoặc tân ngữ để cho biết hành động diễn ra như thế nào.','She drives carefully.','Cô ấy lái xe cẩn thận.']
-        ]}
-      ]},
-      {title:'Các thì ngữ pháp',lessons:[
-        {name:'Thì hiện tại đơn',cards:[
-          ['Thì hiện tại đơn','Simple Present','Dùng để nói về thói quen, sự thật hiển nhiên và lịch trình cố định.','The Earth revolves around the Sun.','Trái Đất quay quanh Mặt Trời.'],
-          ['Câu khẳng định','S + V (thêm s/es với he/she/it)','Dùng động từ nguyên mẫu với I/you/we/they; thêm s hoặc es với chủ ngữ ngôi thứ ba số ít.','He eats breakfast every morning.','Anh ấy ăn sáng mỗi sáng.'],
-          ['Câu phủ định','S + do/does not + V nguyên mẫu','Dùng do not với I/you/we/they và does not với he/she/it. Động từ chính trở về nguyên mẫu.','She does not work on Sundays.','Cô ấy không làm việc vào Chủ nhật.'],
-          ['Câu hỏi Yes/No','Do/Does + S + V nguyên mẫu?','Đặt do hoặc does trước chủ ngữ; động từ chính dùng nguyên mẫu.','Do you study English every day?','Bạn có học tiếng Anh mỗi ngày không?'],
-          ['Thì quá khứ đơn','Simple Past','Diễn tả hành động đã xảy ra và kết thúc trong quá khứ.','We visited our grandparents last week.','Chúng tôi đã thăm ông bà tuần trước.'],
-          ['Thì tương lai đơn','Simple Future','Cấu trúc cơ bản: S + will + động từ nguyên mẫu. Dùng cho dự đoán, lời hứa hoặc quyết định tức thời.','I will call you tonight.','Tối nay tôi sẽ gọi cho bạn.'],
-          ['Thì hiện tại tiếp diễn','Present Continuous','Diễn tả hành động đang xảy ra; cấu trúc: S + am/is/are + V-ing.','I am reading a book now.','Bây giờ tôi đang đọc sách.'],
-          ['Thì quá khứ tiếp diễn','Past Continuous','Diễn tả hành động đang diễn ra tại một thời điểm trong quá khứ; S + was/were + V-ing.','They were having dinner at seven.','Họ đang ăn tối lúc bảy giờ.'],
-          ['Thì hiện tại hoàn thành','Present Perfect','Cấu trúc: S + have/has + V3. Diễn tả trải nghiệm hoặc việc quá khứ còn liên quan đến hiện tại.','She has lived here for five years.','Cô ấy đã sống ở đây được năm năm.'],
-          ['Thì quá khứ hoàn thành','Past Perfect','Cấu trúc: S + had + V3. Diễn tả việc xảy ra trước một mốc hoặc hành động khác trong quá khứ.','The train had left before we arrived.','Tàu đã rời đi trước khi chúng tôi đến.']
-        ]}
-      ]},
-      {title:'Giới từ & liên từ',lessons:[
-        {name:'Giới từ chỉ vị trí',cards:[
-          ['in','Bên trong một không gian hoặc khu vực','Dùng in khi nói một vật/người ở bên trong địa điểm hoặc khu vực.','She lives in Hanoi.','Cô ấy sống ở Hà Nội.'],
-          ['on','Trên bề mặt','Dùng on khi vật nằm trên hoặc tiếp xúc với một bề mặt.','The book is on the table.','Quyển sách ở trên bàn.'],
-          ['at','Tại một địa điểm cụ thể','Dùng at để nói một điểm hoặc địa điểm xác định.','We are at the bus stop.','Chúng tôi đang ở trạm xe buýt.'],
-          ['between / among','Giữa hai / giữa nhiều đối tượng','Between thường dùng cho hai đối tượng; among dùng cho một nhóm nhiều đối tượng.','She sat between her two friends.','Cô ấy ngồi giữa hai người bạn.']
-        ]},
-        {name:'Liên từ thông dụng',cards:[
-          ['and','và','Nối các thành phần có ý bổ sung.','I want to study abroad, and I need a scholarship.','Tôi muốn đi du học và cần một học bổng.'],
-          ['but','nhưng','Nối hai ý tương phản.','He was tired, but he finished his work.','Anh ấy mệt nhưng vẫn hoàn thành công việc.'],
-          ['because','bởi vì','Mở đầu mệnh đề nêu nguyên nhân.','I stayed home because it was raining.','Tôi ở nhà vì trời đang mưa.'],
-          ['although','mặc dù','Mở đầu mệnh đề chỉ sự nhượng bộ hoặc tương phản.','Although it was late, we continued working.','Mặc dù đã muộn, chúng tôi vẫn tiếp tục làm việc.']
-        ]}
-      ]},
-      {title:'Cấu trúc nâng cao',lessons:[
-        {name:'Câu điều kiện',cards:[
-          ['Điều kiện loại 0','If + hiện tại đơn, hiện tại đơn','Dùng cho sự thật hoặc kết quả luôn đúng.','If you heat ice, it melts.','Nếu làm nóng nước đá, nó tan chảy.'],
-          ['Điều kiện loại 1','If + hiện tại đơn, will + V','Dùng cho tình huống có thể xảy ra ở hiện tại hoặc tương lai.','If you study hard, you will pass the exam.','Nếu bạn học chăm chỉ, bạn sẽ vượt qua kỳ thi.'],
-          ['Điều kiện loại 2','If + quá khứ đơn, would + V','Dùng cho giả định không có thật hoặc khó xảy ra ở hiện tại.','If I had more time, I would travel.','Nếu có nhiều thời gian hơn, tôi sẽ đi du lịch.']
-        ]},
-        {name:'Câu bị động',cards:[
-          ['Cấu trúc bị động','S + be + V3','Dùng khi muốn nhấn mạnh đối tượng chịu tác động; thì được thể hiện qua động từ be.','English is spoken in many countries.','Tiếng Anh được sử dụng ở nhiều quốc gia.'],
-          ['Bị động ở quá khứ đơn','S + was/were + V3','Đưa tân ngữ câu chủ động lên làm chủ ngữ; dùng was/were và quá khứ phân từ.','The bridge was built in 1990.','Cây cầu được xây vào năm 1990.']
-        ]},
-        {name:'Câu tường thuật',cards:[
-          ['Lùi thì','Present → Past; will → would','Khi động từ tường thuật ở quá khứ, thì trong lời nói trực tiếp thường lùi một bậc.','Mai said, “I am busy.” → Mai said that she was busy.','Mai nói rằng cô ấy đang bận.'],
-          ['Đổi trạng từ thời gian','now → then; today → that day','Điều chỉnh đại từ, từ chỉ thời gian và nơi chốn theo ngữ cảnh khi chuyển lời nói.','He said, “I will come tomorrow.” → He said he would come the next day.','Anh ấy nói rằng mình sẽ đến vào ngày hôm sau.']
-        ]}
-      ]},
-      {title:'Từ vựng & thành ngữ',lessons:[
-        {name:'Từ vựng cơ bản',type:'vocabulary',cards:[
-          ['Family members','','Các từ chỉ thành viên gia đình.','My sister is a university student.','Chị/em gái tôi là sinh viên đại học.'],
-          ['Daily activities','','Các từ và cụm từ chỉ hoạt động thường ngày.','I read and study every evening.','Tôi đọc sách và học bài mỗi tối.'],
-          ['Common objects','','Từ chỉ những đồ vật quen thuộc trong cuộc sống.','Please put your phone on the table.','Làm ơn đặt điện thoại lên bàn.'],
-          ['Places','','Từ chỉ địa điểm thường gặp.','We often eat at a restaurant near the station.','Chúng tôi thường ăn ở một nhà hàng gần nhà ga.']
-        ]},
-        {name:'Thành ngữ thông dụng',type:'vocabulary',cards:[
-          ['A piece of cake','','Thành ngữ chỉ việc gì đó rất dễ dàng.','The test was a piece of cake.','Bài kiểm tra dễ như ăn bánh.'],
-          ['Break a leg','','Lời chúc may mắn, thường nói trước buổi biểu diễn hoặc kỳ thi.','You have a presentation today? Break a leg!','Hôm nay bạn thuyết trình à? Chúc may mắn nhé!'],
-          ['Under the weather','','Cảm thấy không khỏe.','I am feeling a bit under the weather today.','Hôm nay tôi cảm thấy hơi mệt.'],
-          ['Hit the books','','Bắt đầu học tập chăm chỉ.','I need to hit the books for tomorrow’s exam.','Tôi cần học chăm chỉ cho kỳ thi ngày mai.']
-        ]}
-      ]}
-    ];
+    const decks = window.APP_DATA.decks;
     const state={deck:0,lesson:0,index:0,cards:[],flipped:false,openDeck:0};
     const courses=document.querySelector('#courses'),main=document.querySelector('#main');
     function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -120,15 +49,16 @@
       courses.querySelectorAll('.course-head').forEach(b=>b.onclick=()=>{const n=+b.dataset.deck;state.openDeck=state.openDeck===n?-1:n;renderCourses()});
       courses.querySelectorAll('.lesson').forEach(b=>b.onclick=()=>{const [d,l]=b.dataset.lesson.split(',').map(Number);state.deck=d;state.lesson=l;state.index=0;state.cards=[...decks[d].lessons[l].cards];state.flipped=false;document.querySelector('#sidebar').classList.remove('visible');renderCourses();renderMain()});
     }
-    function cardMarkup(c){const vocabulary=decks[state.deck].lessons[state.lesson].type==='vocabulary';return `<div class="card-wrap"><article class="flashcard ${state.flipped?'flipped':''}" id="flashcard" role="button" tabindex="0" aria-label="Lật thẻ học"><div class="face front"><h1 class="word">${esc(c[0])}</h1>${vocabulary?'':`<p class="jp">${esc(c[1])}</p>`}</div><div class="face back"><div class="meaning-label">Nghĩa</div><p class="translation">${esc(c[2])}</p><div class="example"><span class="example-label">Ví dụ</span><div class="example-jp">${esc(c[3])}</div><div class="example-en">${esc(c[4])}</div></div></div></article></div>`}
+    function cardMarkup(c){const vocabulary=decks[state.deck].lessons[state.lesson].type==='vocabulary';return `<div class="card-wrap"><article class="flashcard ${state.flipped?'flipped':''}" id="flashcard" role="button" tabindex="0" aria-label="Lật thẻ học"><div class="face front"><h1 class="word">${esc(c[0])}</h1>${vocabulary?'':`<p class="jp">${esc(c[1])}</p>`}</div><div class="face back"><div class="meaning-label">Nghĩa</div><p class="translation">${esc(c[2])}</p><div class="example"><span class="example-label">Ví dụ</span><div class="example-jp">${esc(c[3])}</div><div class="example-en">${esc(c[4])}</div></div></div><button class="sound-control" id="soundBtn" type="button" aria-label="Phát âm thẻ" title="Phát âm">◖♪</button></article></div>`}
     function renderMain(){
       if(!state.cards.length){main.innerHTML=`<div class="empty"><div class="empty-art">📘</div><h1>Bắt đầu học tiếng Anh nhé!</h1><p>Chọn một bài học trong danh sách để khám phá ngữ pháp tiếng Anh qua ví dụ dễ nhớ.</p><button class="subtle-btn" id="chooseLesson">Chọn bài học <span>→</span></button></div>`;document.querySelector('#chooseLesson').onclick=()=>{document.querySelector('#sidebar').classList.add('visible')};return}
       const c=state.cards[state.index], total=state.cards.length, title=decks[state.deck].lessons[state.lesson].name;
       main.innerHTML=`<div class="session-head"><div class="crumb"><b>${title}</b></div></div>${cardMarkup(c)}<div class="progress-block"><div class="progress-meta"><span>${state.index+1} / ${total}</span></div><div class="progress-track"><div class="progress-fill" style="width:${(state.index+1)/total*100}%"></div></div></div><div class="nav-row"><button class="nav-btn" id="prevBtn" ${state.index===0?'disabled':''}>←&nbsp; Trước</button><button class="nav-btn" id="flipBtn">Lật thẻ</button><button class="nav-btn primary" id="nextBtn">Tiếp theo&nbsp; →</button></div>`;
-      document.querySelector('#flashcard').onclick=e=>{if(!e.target.closest('button'))flip()};document.querySelector('#flashcard').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
+      document.querySelector('#flashcard').onclick=e=>{if(!e.target.closest('button'))flip()};document.querySelector('#flashcard').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};document.querySelector('#soundBtn').onclick=e=>{e.stopPropagation();speakCurrentCard(c)};
       document.querySelector('#flipBtn').onclick=flip;document.querySelector('#prevBtn').onclick=()=>move(-1);document.querySelector('#nextBtn').onclick=()=>move(1);
     }
     function flip(){state.flipped=!state.flipped;document.querySelector('#flashcard')?.classList.toggle('flipped',state.flipped)}
+    function speakCurrentCard(card){if(!('speechSynthesis'in window)){return}window.speechSynthesis.cancel();const vocabulary=decks[state.deck].lessons[state.lesson].type==='vocabulary';const text=state.flipped?card[3]:(vocabulary?card[0]:card[1]);const utterance=new SpeechSynthesisUtterance(text);utterance.lang='en-US';utterance.rate=.88;window.speechSynthesis.speak(utterance)}
     function move(dir){state.index=Math.max(0,Math.min(state.cards.length-1,state.index+dir));state.flipped=false;renderMain()}
     function toast(msg){let t=document.querySelector('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),1800)}
     document.querySelector('#menuBtn').onclick=()=>document.querySelector('#sidebar').classList.add('visible');document.querySelector('#closeMenu').onclick=()=>document.querySelector('#sidebar').classList.remove('visible');

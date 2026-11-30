@@ -24,32 +24,9 @@
     </section>
     <section id="result" class="hidden"><div class="panel result"><p class="eyebrow">Hoàn thành</p><h1 class="title">Kết quả của bạn</h1><div class="result-score" id="resultScore">0 / 8</div><p id="resultText"></p><div class="result-actions"><button class="primary" id="retry">Làm lại chủ điểm này</button><button class="secondary" id="wrongOnly">Ôn câu sai</button><a class="secondary" href="index.html" style="text-decoration:none">Về bài học</a></div></div></section>
   </main><div class="toast" id="toast"></div>
+  <script src="data.js"></script>
   <script>
-    const bank=[
-      {topic:'Các thì ngữ pháp',q:'My brother ___ breakfast at 7 every morning.',options:['eat','eats','is eat','eating'],answer:1,why:'Thói quen dùng hiện tại đơn; chủ ngữ ngôi thứ ba số ít (my brother) nên động từ thêm -s.'},
-      {topic:'Các thì ngữ pháp',q:'Choose the correct negative sentence.',options:['She don’t work on Sundays.','She doesn’t works on Sundays.','She doesn’t work on Sundays.','She not work on Sundays.'],answer:2,why:'Phủ định hiện tại đơn: S + does not + động từ nguyên mẫu.'},
-      {topic:'Các thì ngữ pháp',q:'___ they study English every day?',options:['Does','Do','Are','Is'],answer:1,why:'Với chủ ngữ they, câu hỏi hiện tại đơn dùng Do + chủ ngữ + động từ nguyên mẫu.'},
-      {topic:'Các thì ngữ pháp',q:'We ___ our grandparents last weekend.',options:['visit','visited','will visit','are visiting'],answer:1,why:'Last weekend là mốc quá khứ đã kết thúc, dùng thì quá khứ đơn.'},
-      {topic:'Các thì ngữ pháp',q:'I think it ___ tomorrow.',options:['rains','rained','will rain','is rain'],answer:2,why:'Dự đoán về tương lai có thể dùng will + động từ nguyên mẫu.'},
-      {topic:'Các thì ngữ pháp',q:'At the moment, she ___ a book.',options:['reads','read','is reading','will read'],answer:2,why:'At the moment chỉ hành động đang xảy ra; dùng am/is/are + V-ing.'},
-      {topic:'Các thì ngữ pháp',q:'They ___ dinner when I called.',options:['have','were having','are having','will have'],answer:1,why:'Hành động đang diễn ra tại thời điểm trong quá khứ dùng was/were + V-ing.'},
-      {topic:'Các thì ngữ pháp',q:'By the time we arrived, the train ___.',options:['leaves','has left','had left','will leave'],answer:2,why:'Hành động rời đi xảy ra trước một hành động quá khứ khác, dùng quá khứ hoàn thành.'},
-      {topic:'Nền tảng ngữ pháp',q:'Trong câu “She speaks fluently”, từ “fluently” là từ loại nào?',options:['Danh từ','Động từ','Tính từ','Trạng từ'],answer:3,why:'Fluently bổ nghĩa cho động từ speaks nên là trạng từ.'},
-      {topic:'Nền tảng ngữ pháp',q:'Chọn câu có trật tự S + V + O.',options:['Beautiful is the garden.','They watch movies.','At home the book.','Happy seems she.'],answer:1,why:'They là chủ ngữ, watch là động từ, movies là tân ngữ.'},
-      {topic:'Nền tảng ngữ pháp',q:'Tính từ thường đứng ở vị trí nào trong “a red apple”?',options:['Sau trạng từ','Trước danh từ','Sau tân ngữ','Trước chủ ngữ'],answer:1,why:'Tính từ thường đứng trước danh từ mà nó bổ nghĩa.'},
-      {topic:'Nền tảng ngữ pháp',q:'Trong câu “She seems tired”, “tired” đóng vai trò gì?',options:['Tân ngữ','Bổ ngữ cho chủ ngữ','Trạng từ','Giới từ'],answer:1,why:'Seems là động từ liên kết; tired là tính từ bổ nghĩa cho chủ ngữ she.'},
-      {topic:'Giới từ & liên từ',q:'The book is ___ the table.',options:['in','on','at','between'],answer:1,why:'On diễn tả vị trí trên bề mặt.'},
-      {topic:'Giới từ & liên từ',q:'She lives ___ Hanoi.',options:['at','on','in','between'],answer:2,why:'Dùng in với thành phố và khu vực.'},
-      {topic:'Giới từ & liên từ',q:'We stayed home ___ it was raining.',options:['but','because','or','yet'],answer:1,why:'Because nối mệnh đề nguyên nhân với kết quả.'},
-      {topic:'Giới từ & liên từ',q:'He was tired, ___ he finished his work.',options:['but','because','so','or'],answer:0,why:'But nối hai ý tương phản: mệt nhưng vẫn hoàn thành công việc.'},
-      {topic:'Cấu trúc nâng cao',q:'If you heat ice, it ___.',options:['melted','will melt','melts','would melt'],answer:2,why:'Điều kiện loại 0 dùng hiện tại đơn ở cả hai mệnh đề để nêu sự thật.'},
-      {topic:'Cấu trúc nâng cao',q:'If you study hard, you ___ the exam.',options:['pass','passed','will pass','would passed'],answer:2,why:'Điều kiện loại 1: If + hiện tại đơn, will + động từ nguyên mẫu.'},
-      {topic:'Cấu trúc nâng cao',q:'English ___ in many countries.',options:['speaks','is spoken','spoke','is speaking'],answer:1,why:'Câu bị động hiện tại đơn: am/is/are + quá khứ phân từ.'},
-      {topic:'Cấu trúc nâng cao',q:'Mai said, “I am busy.” Chọn câu tường thuật đúng.',options:['Mai said she is busy.','Mai said that she was busy.','Mai said that I was busy.','Mai told she busy.'],answer:1,why:'Khi động từ tường thuật ở quá khứ, am thường lùi thành was; I đổi thành she.'},
-      {topic:'Từ vựng & thành ngữ',q:'“A piece of cake” có nghĩa bóng là gì?',options:['Một món tráng miệng','Rất dễ dàng','Cảm thấy mệt','Bắt đầu học'],answer:1,why:'A piece of cake là thành ngữ chỉ việc rất dễ.'},
-      {topic:'Từ vựng & thành ngữ',q:'“Under the weather” có nghĩa là gì?',options:['Ở ngoài trời','Cảm thấy không khỏe','Rất vui vẻ','Bị lạc đường'],answer:1,why:'Under the weather có nghĩa là cảm thấy hơi ốm hoặc không khỏe.'},
-      {topic:'Từ vựng & thành ngữ',q:'“Hit the books” thường được dùng với nghĩa nào?',options:['Đóng sách lại','Mua sách mới','Học tập chăm chỉ','Viết một cuốn sách'],answer:2,why:'Hit the books nghĩa là bắt đầu học hoặc học tập chăm chỉ.'}
-    ];
+    const bank = window.APP_DATA.quiz;
     const topics=[...new Set(bank.map(x=>x.topic))];let topic=topics[0],questions=[],answers=[],index=0,wrongMode=false;
     const $=s=>document.querySelector(s);const topicsEl=$('#topics');
     topicsEl.innerHTML=topics.map((t,i)=>`<button class="topic ${i===0?'active':''}" data-topic="${t}"><strong>${t}</strong><small>${bank.filter(x=>x.topic===t).length} câu hỏi</small></button>`).join('');
