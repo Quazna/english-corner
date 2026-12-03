@@ -332,15 +332,49 @@ window.APP_DATA = {
   ]
 };
 
+// Unit 6–60 vocabulary transcribed from the supplied book.
+const addedThemes = window.BOOK_VOCABULARY;
+
+// Group all word lessons in one sidebar section and keep pronunciation separate.
+const vocabularyTitles = new Set(['Family','Birth, marriage and death','Parts of the body','Clothes','Describing people']);
+const vocabularyGroups = window.APP_DATA.decks
+  .filter(deck => vocabularyTitles.has(deck.title))
+  .map((deck,index) => ({
+    title: `${index + 1}. ${deck.title === 'Family' ? 'The family' : deck.title}`,
+    lessons: deck.lessons
+  }));
+addedThemes.forEach((theme,index)=>vocabularyGroups.push({title:`${index+6}. ${theme.name}`,lessons:[{name:theme.name,type:'vocabulary',cards:theme.cards}]}));
+const pronunciationDeck = window.APP_DATA.decks.find(deck => deck.title === 'Phát âm IPA');
+pronunciationDeck.title = 'IPA';
+window.APP_DATA.decks = [
+  {title:'Vocabulary-Elementary',groups:vocabularyGroups},
+  pronunciationDeck
+];
+for (const question of window.APP_DATA.quiz) {
+  if (vocabularyTitles.has(question.topic)) question.topic = 'Vocabulary-Elementary';
+  if (question.topic === 'Phát âm IPA') question.topic = 'IPA';
+}
+const addedCards = addedThemes.flatMap(theme => theme.cards);
+addedCards.forEach((card,index)=>{
+  const distractors=[];
+  for(let step=1;distractors.length<3&&step<=addedCards.length;step++){
+    const candidate=addedCards[(index+step)%addedCards.length];
+    if(candidate[2]!==card[2]&&!distractors.some(item=>item[2]===candidate[2]))distractors.push(candidate);
+  }
+  const choices=[card,...distractors],rotation=index%4;
+  const options=choices.slice(rotation).concat(choices.slice(0,rotation));
+  window.APP_DATA.quiz.push({topic:'Vocabulary-Elementary',q:`What does “${card[0]}” mean?`,options:options.map(item=>item[2]),answer:(4-rotation)%4,why:`“${card[0]}” means ${card[2]}.`});
+});
+
 // Build one four-choice listening/recognition question for every IPA flashcard.
-const ipaDeck = window.APP_DATA.decks.find(deck => deck.title === 'Phát âm IPA');
+const ipaDeck = window.APP_DATA.decks.find(deck => deck.title === 'IPA');
 for (const lesson of ipaDeck.lessons) {
   lesson.cards.forEach((card, index) => {
     const choices = [0, 1, 2, 3].map(offset => lesson.cards[(index + offset) % lesson.cards.length]);
     const rotation = index % choices.length;
     const rotated = choices.slice(rotation).concat(choices.slice(0, rotation));
     window.APP_DATA.quiz.push({
-      topic: 'Phát âm IPA',
+      topic: 'IPA',
       q: `Which IPA sound is practiced in “${card[3]}”?`,
       options: rotated.map(choice => choice[0]),
       answer: (choices.length - rotation) % choices.length,
