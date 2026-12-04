@@ -351,19 +351,24 @@ window.APP_DATA.decks = [
   pronunciationDeck
 ];
 for (const question of window.APP_DATA.quiz) {
-  if (vocabularyTitles.has(question.topic)) question.topic = 'Vocabulary-Elementary';
+  if (vocabularyTitles.has(question.topic)) {
+    if (question.topic === 'Family') question.lesson = 'Family words';
+    if (question.topic === 'Clothes') question.lesson = 'Clothes';
+    question.topic = 'Vocabulary-Elementary';
+  }
   if (question.topic === 'Phát âm IPA') question.topic = 'IPA';
 }
-const addedCards = addedThemes.flatMap(theme => theme.cards);
-addedCards.forEach((card,index)=>{
+const addedCards = addedThemes.flatMap(theme => theme.cards.map(card=>({card,lesson:theme.name})));
+addedCards.forEach((entry,index)=>{
+  const card=entry.card;
   const distractors=[];
   for(let step=1;distractors.length<3&&step<=addedCards.length;step++){
-    const candidate=addedCards[(index+step)%addedCards.length];
+    const candidate=addedCards[(index+step)%addedCards.length].card;
     if(candidate[2]!==card[2]&&!distractors.some(item=>item[2]===candidate[2]))distractors.push(candidate);
   }
   const choices=[card,...distractors],rotation=index%4;
   const options=choices.slice(rotation).concat(choices.slice(0,rotation));
-  window.APP_DATA.quiz.push({topic:'Vocabulary-Elementary',q:`What does “${card[0]}” mean?`,options:options.map(item=>item[2]),answer:(4-rotation)%4,why:`“${card[0]}” means ${card[2]}.`});
+  window.APP_DATA.quiz.push({topic:'Vocabulary-Elementary',lesson:entry.lesson,q:`What does “${card[0]}” mean?`,options:options.map(item=>item[2]),answer:(4-rotation)%4,why:`“${card[0]}” means ${card[2]}.`});
 });
 
 // Build one four-choice listening/recognition question for every IPA flashcard.
@@ -375,10 +380,27 @@ for (const lesson of ipaDeck.lessons) {
     const rotated = choices.slice(rotation).concat(choices.slice(0, rotation));
     window.APP_DATA.quiz.push({
       topic: 'IPA',
+      lesson: lesson.name,
       q: `Which IPA sound is practiced in “${card[3]}”?`,
       options: rotated.map(choice => choice[0]),
       answer: (choices.length - rotation) % choices.length,
       why: `The target sound is ${card[0]}. Example: “${card[3]}” — ${card[4]}. ${card[2]}`
     });
   });
+}
+
+// Add the 145 original Grammar-1 lesson notes and their fill-in practice to the shared data bank.
+const grammarDeck = window.GRAMMAR_1;
+window.APP_DATA.decks.unshift(grammarDeck);
+for (const group of grammarDeck.groups) {
+  for (const lesson of group.lessons) {
+    window.APP_DATA.quiz.push({
+      topic: 'Grammar-1',
+      lesson: lesson.name,
+      type: 'fill',
+      q: `Điền dạng đúng vào chỗ trống: ${lesson.practice.prompt}`,
+      answerText: lesson.practice.answer,
+      why: `Đáp án: ${lesson.practice.answer}. ${lesson.theory}`
+    });
+  }
 }
