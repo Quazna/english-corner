@@ -391,7 +391,7 @@ for (const lesson of ipaDeck.lessons) {
 
 // Add the 145 original Grammar-1 lesson notes and their fill-in practice to the shared data bank.
 const grammarDeck = window.GRAMMAR_1;
-window.APP_DATA.decks.unshift(grammarDeck);
+window.APP_DATA.decks.splice(1,0,grammarDeck);
 for (const group of grammarDeck.groups) {
   for (const lesson of group.lessons) {
     window.APP_DATA.quiz.push({

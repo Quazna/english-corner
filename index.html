@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#fbf8f2" />
+  <script src="theme.js"></script>
   <title>English Corner — Học ngữ pháp tiếng Anh</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -56,6 +57,24 @@
     .grammar-panel{width:min(100%,840px);display:flex;flex-direction:column;gap:18px}.grammar-heading{width:100%;padding:8px 2px 2px}.grammar-eyebrow{margin:0 0 9px;color:#a49d91;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}.grammar-title{margin:0;font:700 clamp(26px,4vw,38px) var(--display);letter-spacing:-1.2px;line-height:1.2}.grammar-summary{max-width:720px;color:#706d63;font-size:15px;line-height:1.8;margin:10px 0 0}.grammar-block{border:1px solid var(--line);border-radius:19px;background:var(--white);padding:24px 26px;box-shadow:0 8px 25px #51442a08}.grammar-block h2{font:700 13px var(--display);letter-spacing:.4px;margin:0 0 13px;color:#9a6659;text-transform:uppercase}.grammar-pattern{font:600 16px var(--display);line-height:1.65;color:#4b4942;padding:15px 17px;border-radius:12px;background:#f8f2e9}.grammar-example{font-size:16px;line-height:1.7;margin:0;color:#393831}.grammar-example-vi{font-size:13px;line-height:1.7;color:#898477;margin:6px 0 0}.grammar-quiz-link{align-self:flex-start;text-decoration:none;border:1px solid #e8a195;background:#fbefeb;color:#c76859;border-radius:13px;padding:13px 17px;font-size:13px;font-weight:700}.grammar-quiz-link:hover{background:#f8e4de}
     @media(max-width:480px){.grammar-panel{gap:13px}.grammar-block{padding:19px 17px;border-radius:16px}.grammar-summary{font-size:14px}.grammar-pattern{font-size:14px;padding:13px}.grammar-example{font-size:15px}}
   </style>
+  <style>
+    #courses>.course:nth-of-type(1){--tab-accent:#ae4f40;--tab-base:#fcf3f0;--tab-soft:#fae9e4;--tab-hover:#f5ddd6;--tab-count:#f2d9d1}
+    #courses>.course:nth-of-type(2){--tab-accent:#315e91;--tab-base:#f3f6fa;--tab-soft:#eaf1f9;--tab-hover:#dce8f5;--tab-count:#d9e5f1}
+    #courses>.course:nth-of-type(3){--tab-accent:#70539a;--tab-base:#f7f4fa;--tab-soft:#f0eaf8;--tab-hover:#e4daf2;--tab-count:#e3d9f0}
+    .course-head{min-height:43px;border-left:3px solid var(--tab-accent);background:var(--tab-base);color:var(--tab-accent);font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:-.1px;padding:11px 12px;transition:background .18s,color .18s}
+    .course-head.active{color:var(--tab-accent);background:var(--tab-soft);box-shadow:inset 3px 0 var(--tab-accent)}
+    .course-head:hover,.course-head.active:hover{background:var(--tab-hover)}
+    .course-head.active .chevron,.course-head.active .course-count{color:var(--tab-accent)}
+    .course-count{padding:3px 7px;border-radius:999px;background:var(--tab-count);color:var(--tab-accent);font-size:10px;font-weight:700}
+    .lesson-group-title{display:flex;align-items:center;gap:7px;padding:12px 10px 6px;color:var(--tab-accent);font-size:11px;font-weight:800;letter-spacing:.45px}
+    .lesson-group-title::before{content:'';width:6px;height:6px;flex:none;border-radius:50%;background:var(--tab-accent)}
+    .lesson{min-height:36px;color:#555248;font-family:var(--sans);font-size:13px;font-weight:500}
+    .lesson:hover{background:var(--tab-soft);color:var(--tab-accent)}
+    .lesson.selected{background:var(--tab-soft);color:var(--tab-accent);box-shadow:inset 3px 0 var(--tab-accent),0 2px 8px #40341c0c;font-weight:700}
+    .lesson-count{padding:3px 7px;border-radius:999px;background:#efede7;color:#6e6a61;font-size:10px;font-weight:700}
+    .lesson.selected .lesson-count{background:var(--tab-count);color:var(--tab-accent)}
+  </style>
+  <link rel="stylesheet" href="theme.css" />
 </head>
 <body>
   <div class="app">
@@ -63,6 +82,7 @@
       <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Mở danh sách bài học">☰ <span>Bài học</span></button>
       <a class="brand" href="index.html">English <span>Corner</span></a>
       <a class="subtle-btn" href="quiz.html" style="margin-left:auto;text-decoration:none">Kiểm tra kiến thức →</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển sang giao diện tối" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Tối</span></button>
     </header>
     <div class="layout">
       <aside class="sidebar" id="sidebar">
@@ -78,7 +98,7 @@
   <script src="data.js"></script>
   <script>
     const decks = window.APP_DATA.decks;
-    const state={deck:0,lesson:0,index:0,cards:[],flipped:false,openDeck:0};
+    const state={deck:0,lesson:null,index:0,cards:[],originalCards:[],shuffled:false,flipped:false,openDeck:0};
     const courses=document.querySelector('#courses'),main=document.querySelector('#main');
     function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
     function deckLessons(deck){return deck.groups?deck.groups.flatMap(group=>group.lessons):deck.lessons}
@@ -86,9 +106,9 @@
     function renderGroupedLessons(deck,deckIndex){if(!deck.groups)return renderLessonButtons(deck.lessons,deckIndex);let offset=0;return deck.groups.map(group=>{const html=`<div class="lesson-group-title">${group.title}</div>${renderLessonButtons(group.lessons,deckIndex,offset)}`;offset+=group.lessons.length;return html}).join('')}
     function renderCourses(){courses.innerHTML=decks.map((d,di)=>`<section class="course ${state.openDeck===di?'open':''}"><button class="course-head ${state.deck===di?'active':''}" data-deck="${di}"><span class="course-title">${d.title}</span><span class="chevron">⌄</span></button><div class="lesson-list">${renderGroupedLessons(d,di)}</div></section>`).join('');
       courses.querySelectorAll('.course-head').forEach(b=>b.onclick=()=>{const n=+b.dataset.deck;state.openDeck=state.openDeck===n?-1:n;renderCourses()});
-      courses.querySelectorAll('.lesson').forEach(b=>b.onclick=()=>{const [d,l]=b.dataset.lesson.split(',').map(Number);state.deck=d;state.lesson=l;state.index=0;state.cards=[...(deckLessons(decks[d])[l].cards||[])];state.flipped=false;document.querySelector('#sidebar').classList.remove('visible');renderCourses();renderMain()});
+      courses.querySelectorAll('.lesson').forEach(b=>b.onclick=()=>{const [d,l]=b.dataset.lesson.split(',').map(Number);state.deck=d;state.lesson=l;state.index=0;state.originalCards=[...(deckLessons(decks[d])[l].cards||[])];state.cards=[...state.originalCards];state.shuffled=false;state.flipped=false;document.querySelector('#sidebar').classList.remove('visible');renderCourses();renderMain()});
     }
-    function currentLesson(){return deckLessons(decks[state.deck])[state.lesson]}
+    function currentLesson(){return state.lesson===null?null:deckLessons(decks[state.deck])[state.lesson]}
     function renderGrammar(lesson){
       main.innerHTML=`<div class="grammar-panel"><header class="grammar-heading"><p class="grammar-eyebrow">Grammar-1 · Bài ${lesson.unit} / 145</p><h1 class="grammar-title">${esc(lesson.name.replace(/^\d+\.\s*/,''))}</h1><p class="grammar-summary">${esc(lesson.theory)}</p></header><section class="grammar-block"><h2>Cấu trúc thường dùng</h2><div class="grammar-pattern">${esc(lesson.pattern)}</div></section><section class="grammar-block"><h2>Ví dụ</h2><p class="grammar-example">${esc(lesson.example.en)}</p><p class="grammar-example-vi">${esc(lesson.example.vi)}</p></section><a class="grammar-quiz-link" href="quiz.html?course=Grammar-1&lesson=${lesson.unit}">Làm bài luyện tập của bài này →</a></div>`;
     }
@@ -97,11 +117,22 @@
       if(currentLesson()?.type==='grammar'){renderGrammar(currentLesson());return}
       if(!state.cards.length){main.innerHTML=`<div class="empty"><div class="empty-art">📘</div><h1>Bắt đầu học tiếng Anh nhé!</h1><p>Chọn một bài học trong danh sách để khám phá ngữ pháp tiếng Anh qua ví dụ dễ nhớ.</p><button class="subtle-btn" id="chooseLesson">Chọn bài học <span>→</span></button></div>`;document.querySelector('#chooseLesson').onclick=()=>{document.querySelector('#sidebar').classList.add('visible')};return}
       const c=state.cards[state.index], total=state.cards.length, title=currentLesson().name;
-      main.innerHTML=`<div class="session-head"><div class="crumb"><b>${title}</b></div></div>${cardMarkup(c)}<div class="pronunciation-result" id="pronunciationResult" aria-live="polite"></div><div class="progress-block"><div class="progress-meta"><span>${state.index+1} / ${total}</span></div><div class="progress-track"><div class="progress-fill" style="width:${(state.index+1)/total*100}%"></div></div></div><div class="nav-row"><button class="nav-btn" id="prevBtn" ${state.index===0?'disabled':''}>←&nbsp; Trước</button><button class="nav-btn" id="flipBtn">Lật thẻ</button><button class="nav-btn primary" id="nextBtn">Tiếp theo&nbsp; →</button></div>`;
+      main.innerHTML=`<div class="session-head"><div class="crumb"><b>${title}</b></div></div>${cardMarkup(c)}<div class="pronunciation-result" id="pronunciationResult" aria-live="polite"></div><div class="progress-block"><div class="progress-meta"><span>${state.index+1} / ${total}</span></div><div class="progress-track"><div class="progress-fill" style="width:${(state.index+1)/total*100}%"></div></div></div><div class="nav-row"><button class="nav-btn" id="prevBtn" ${state.index===0?'disabled':''}>←&nbsp; Trước</button><button class="nav-btn shuffle-toggle" id="shuffleBtn" type="button" aria-pressed="${state.shuffled}">${state.shuffled?"Thứ tự gốc":"Đảo thẻ"}</button><button class="nav-btn primary" id="nextBtn">Tiếp theo&nbsp; →</button></div>`;
       document.querySelector('#flashcard').onclick=e=>{if(!e.target.closest('button'))flip()};document.querySelector('#flashcard').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};document.querySelector('#soundBtn').onclick=e=>{e.stopPropagation();speakCurrentCard(c)};document.querySelector('#checkSpeechBtn').onclick=e=>{e.stopPropagation();checkPronunciation(c)};
-      document.querySelector('#flipBtn').onclick=flip;document.querySelector('#prevBtn').onclick=()=>move(-1);document.querySelector('#nextBtn').onclick=()=>move(1);
+      document.querySelector('#prevBtn').onclick=()=>move(-1);document.querySelector('#nextBtn').onclick=()=>move(1);document.querySelector('#shuffleBtn').onclick=toggleShuffle;
     }
     function flip(){state.flipped=!state.flipped;document.querySelector('#flashcard')?.classList.toggle('flipped',state.flipped)}
+    function toggleShuffle(){
+      if(state.cards.length<2)return;
+      state.shuffled=!state.shuffled;
+      if(state.shuffled){
+        const mixed=[...state.originalCards];
+        for(let i=mixed.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[mixed[i],mixed[j]]=[mixed[j],mixed[i]]}
+        if(mixed.every((card,index)=>card===state.originalCards[index]))mixed.push(mixed.shift());
+        state.cards=mixed;
+      }else state.cards=[...state.originalCards];
+      state.index=0;state.flipped=false;renderMain();
+    }
     function pronunciationTarget(card){return currentLesson().type==='ipa'?card[3]:card[0]}
     function speakCurrentCard(card){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(pronunciationTarget(card));utterance.lang='en-US';utterance.rate=.88;window.speechSynthesis.speak(utterance)}
     function normalizedSpeech(text){return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}

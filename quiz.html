@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#fbf8f2" />
+  <script src="theme.js"></script>
   <title>Kiểm tra kiến thức — English Corner</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -34,6 +35,24 @@
     @media(max-width:520px){.topbar{height:58px;padding:0 11px;gap:9px}.layout{min-height:calc(100svh - 58px)}.sidebar{inset:58px auto 0 0;width:min(320px,89vw)}.sidebar-backdrop{inset:58px 0 0}.brand{font-size:14px}.home-link{font-size:11px}.main{padding:21px 12px calc(30px + env(safe-area-inset-bottom))}.page-subtitle{margin-bottom:18px}.panel{border-radius:18px;padding:21px 16px}.option{gap:9px;padding:12px;font-size:13px}.fill-answer{flex-direction:column}.fill-answer .primary{width:100%}.controls{margin-top:18px}.primary,.secondary{padding:11px 14px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
   </style>
+  <style>
+    #courses>.course:nth-of-type(1){--tab-accent:#ae4f40;--tab-base:#fcf3f0;--tab-soft:#fae9e4;--tab-hover:#f5ddd6;--tab-count:#f2d9d1}
+    #courses>.course:nth-of-type(2){--tab-accent:#315e91;--tab-base:#f3f6fa;--tab-soft:#eaf1f9;--tab-hover:#dce8f5;--tab-count:#d9e5f1}
+    #courses>.course:nth-of-type(3){--tab-accent:#70539a;--tab-base:#f7f4fa;--tab-soft:#f0eaf8;--tab-hover:#e4daf2;--tab-count:#e3d9f0}
+    .course-head{min-height:43px;border-left:3px solid var(--tab-accent);background:var(--tab-base);color:var(--tab-accent);font-family:var(--display);font-size:13px;font-weight:700;letter-spacing:-.1px;padding:11px 12px;transition:background .18s,color .18s}
+    .course-head.active{color:var(--tab-accent);background:var(--tab-soft);box-shadow:inset 3px 0 var(--tab-accent)}
+    .course-head:hover,.course-head.active:hover{background:var(--tab-hover)}
+    .course-head.active .chevron,.course-head.active .course-count{color:var(--tab-accent)}
+    .course-count{padding:3px 7px;border-radius:999px;background:var(--tab-count);color:var(--tab-accent);font-size:10px;font-weight:700}
+    .lesson-group-title{display:flex;align-items:center;gap:7px;padding:12px 9px 6px;color:var(--tab-accent);font-size:11px;font-weight:800;letter-spacing:.45px}
+    .lesson-group-title::before{content:'';width:6px;height:6px;flex:none;border-radius:50%;background:var(--tab-accent)}
+    .lesson{min-height:36px;color:#555248;font-family:var(--sans);font-size:13px;font-weight:500}
+    .lesson:hover{background:var(--tab-soft);color:var(--tab-accent)}
+    .lesson.selected{background:var(--tab-soft);color:var(--tab-accent);box-shadow:inset 3px 0 var(--tab-accent),0 2px 8px #40341c0c;font-weight:700}
+    .lesson-count{padding:3px 7px;border-radius:999px;background:#efede7;color:#6e6a61;font-size:10px;font-weight:700}
+    .lesson.selected .lesson-count{background:var(--tab-count);color:var(--tab-accent)}
+  </style>
+  <link rel="stylesheet" href="theme.css" />
 </head>
 <body>
   <header class="topbar">
@@ -41,6 +60,7 @@
     <a class="brand" href="index.html">English <span>Corner</span></a>
     <span class="top-spacer"></span>
     <a class="home-link" href="index.html">← Về học bài</a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển sang giao diện tối" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Tối</span></button>
   </header>
   <div class="layout">
     <aside class="sidebar" id="sidebar" aria-label="Danh sách bài học">
@@ -91,7 +111,7 @@
   <script>
     const decks = window.APP_DATA.decks;
     const bank = window.APP_DATA.quiz;
-    const state = {deck:0,lesson:0,openDeck:0,questions:[],answers:[],index:0};
+    const state = {deck:0,lesson:null,openDeck:0,questions:[],answers:[],index:0};
     const $=selector=>document.querySelector(selector);
     const courses=$('#courses');
     const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));

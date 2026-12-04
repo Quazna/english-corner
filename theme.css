@@ -1,0 +1,298 @@
+:root {
+  color-scheme: light;
+  --peach: #f6e2d8;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f0eee8;
+  --muted: #aaa69b;
+  --paper: #171916;
+  --white: #222521;
+  --line: #393d37;
+  --coral: #f0927f;
+  --coral-dark: #f29a88;
+  --peach: #392a26;
+  --shadow: 0 18px 50px #0005;
+}
+
+:root[data-theme="dark"] body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .topbar {
+  background: #20221feb;
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .sidebar {
+  background: #1d1f1c;
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .side-heading h2,
+:root[data-theme="dark"] .home-link {
+  color: #b2aea3;
+}
+
+:root[data-theme="dark"] .icon-btn,
+:root[data-theme="dark"] .mobile-menu,
+:root[data-theme="dark"] .sidebar-close {
+  color: #e0ddd4;
+  background: #292c28;
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .icon-btn:hover,
+:root[data-theme="dark"] .mobile-menu:hover {
+  background: #343832;
+}
+
+:root[data-theme="dark"] #courses {
+  scrollbar-color: #53584f transparent;
+}
+
+:root[data-theme="dark"] #courses > .course:nth-of-type(1) {
+  --tab-accent: #ffad9c;
+  --tab-base: #29201e;
+  --tab-soft: #402a26;
+  --tab-hover: #50342e;
+  --tab-count: #52332c;
+}
+
+:root[data-theme="dark"] #courses > .course:nth-of-type(2) {
+  --tab-accent: #9fc4ee;
+  --tab-base: #1e2832;
+  --tab-soft: #273a4b;
+  --tab-hover: #31495e;
+  --tab-count: #2e465b;
+}
+
+:root[data-theme="dark"] #courses > .course:nth-of-type(3) {
+  --tab-accent: #c4a8ed;
+  --tab-base: #292332;
+  --tab-soft: #392e49;
+  --tab-hover: #48385d;
+  --tab-count: #46375a;
+}
+
+:root[data-theme="dark"] .course-head,
+:root[data-theme="dark"] .course-head.active,
+:root[data-theme="dark"] .lesson.selected {
+  color: var(--tab-accent);
+}
+
+:root[data-theme="dark"] .lesson {
+  color: #d0cdc3;
+}
+
+:root[data-theme="dark"] .lesson-count {
+  background: #30332f;
+  color: #d0cdc3;
+}
+
+:root[data-theme="dark"] .lesson.selected .lesson-count,
+:root[data-theme="dark"] .course-count {
+  background: var(--tab-count);
+  color: var(--tab-accent);
+}
+
+:root[data-theme="dark"] .lesson:hover {
+  color: var(--tab-accent);
+  background: var(--tab-soft);
+}
+
+:root[data-theme="dark"] .subtle-btn,
+:root[data-theme="dark"] .nav-btn,
+:root[data-theme="dark"] .round-tool,
+:root[data-theme="dark"] .sound-control,
+:root[data-theme="dark"] .speak-check,
+:root[data-theme="dark"] .secondary {
+  color: #e0ddd4;
+  background: #292c28;
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .subtle-btn:hover,
+:root[data-theme="dark"] .nav-btn:hover:not(:disabled),
+:root[data-theme="dark"] .round-tool:hover,
+:root[data-theme="dark"] .sound-control:hover,
+:root[data-theme="dark"] .speak-check:hover,
+:root[data-theme="dark"] .secondary:hover {
+  background: #343832;
+  border-color: #62695f;
+}
+
+:root[data-theme="dark"] .nav-btn.primary,
+:root[data-theme="dark"] .primary,
+:root[data-theme="dark"] .grammar-quiz-link {
+  color: #ffb2a2;
+  background: #402a26;
+  border-color: #805044;
+}
+
+:root[data-theme="dark"] .nav-btn.primary:hover:not(:disabled),
+:root[data-theme="dark"] .primary:hover:not(:disabled),
+:root[data-theme="dark"] .grammar-quiz-link:hover {
+  background: #52352e;
+}
+
+:root[data-theme="dark"] .flashcard {
+  background: var(--white);
+  border-color: #454a43;
+}
+
+:root[data-theme="dark"] .face.back,
+:root[data-theme="dark"] .speech-score,
+:root[data-theme="dark"] .grammar-block,
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .option {
+  background: var(--white);
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .grammar-pattern,
+:root[data-theme="dark"] .letter,
+:root[data-theme="dark"] .feedback,
+:root[data-theme="dark"] .fill-answer input,
+:root[data-theme="dark"] .secondary {
+  background: #2b2e29;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .option:hover:not(:disabled) {
+  background: #30342e;
+  border-color: #71645b;
+}
+
+:root[data-theme="dark"] .option.correct,
+:root[data-theme="dark"] .feedback.good {
+  background: #243428;
+  border-color: #547653;
+  color: #c6e1c1;
+}
+
+:root[data-theme="dark"] .option.correct .letter {
+  background: #304b35;
+  color: #d4ebcd;
+}
+
+:root[data-theme="dark"] .option.wrong,
+:root[data-theme="dark"] .feedback.bad {
+  background: #3a2927;
+  border-color: #805348;
+  color: #f0b8ab;
+}
+
+:root[data-theme="dark"] .option.wrong .letter {
+  background: #50322c;
+  color: #ffc4b5;
+}
+
+:root[data-theme="dark"] .fill-answer input:disabled {
+  background: #30332e;
+  color: #d0cdc3;
+}
+
+:root[data-theme="dark"] .empty {
+  background: #20231f;
+  border-color: #454a43;
+}
+
+:root[data-theme="dark"] .empty-art {
+  background: #382b27;
+}
+
+:root[data-theme="dark"] .empty p,
+:root[data-theme="dark"] .page-subtitle,
+:root[data-theme="dark"] .selection-meta,
+:root[data-theme="dark"] .grammar-summary,
+:root[data-theme="dark"] .fill-hint,
+:root[data-theme="dark"] .result p,
+:root[data-theme="dark"] .example-en,
+:root[data-theme="dark"] .example-jp,
+:root[data-theme="dark"] .reading,
+:root[data-theme="dark"] .phonetic,
+:root[data-theme="dark"] .jp,
+:root[data-theme="dark"] .ipa,
+:root[data-theme="dark"] .quiz-head,
+:root[data-theme="dark"] .score,
+:root[data-theme="dark"] .question-number,
+:root[data-theme="dark"] .grammar-example-vi,
+:root[data-theme="dark"] .meaning-label,
+:root[data-theme="dark"] .example-label,
+:root[data-theme="dark"] .crumb,
+:root[data-theme="dark"] .progress-meta,
+:root[data-theme="dark"] .pronunciation-result,
+:root[data-theme="dark"] .speech-score-meta,
+:root[data-theme="dark"] .speech-score-feedback,
+:root[data-theme="dark"] .face-tag,
+:root[data-theme="dark"] .card-hint {
+  color: #aaa69b;
+}
+
+:root[data-theme="dark"] .translation,
+:root[data-theme="dark"] .grammar-example {
+  color: #f0eee8;
+}
+
+:root[data-theme="dark"] .grammar-block h2,
+:root[data-theme="dark"] .speech-score-title {
+  color: #f0a08e;
+}
+
+:root[data-theme="dark"] .example,
+:root[data-theme="dark"] .grammar-block {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .track,
+:root[data-theme="dark"] .progress-track {
+  background: #383c36;
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  color: #f0eee8;
+  background: #292c28;
+  border-color: #494e47;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: 600 12px var(--sans);
+  white-space: nowrap;
+  transition: background .18s, border-color .18s, color .18s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--coral);
+  background: var(--peach);
+}
+
+.theme-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+@media (max-width: 520px) {
+  .theme-toggle {
+    width: 38px;
+    min-height: 38px;
+    padding: 0;
+  }
+  .theme-label {
+    display: none;
+  }
+}
