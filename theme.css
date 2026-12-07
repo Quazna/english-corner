@@ -286,6 +286,135 @@
   line-height: 1;
 }
 
+.layout {
+  position: relative;
+  isolation: isolate;
+}
+
+.background-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.background-icon {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  border: 1px solid #d8d0c3;
+  border-radius: 24px;
+  color: #b7a99c;
+  background: #fffefa80;
+  box-shadow: 0 12px 30px #51442a08;
+  font: 700 22px var(--display);
+  opacity: .72;
+  transform: rotate(-8deg);
+}
+
+.decor-book {
+  left: calc(280px + 4%);
+  bottom: 11%;
+  color: #d19a8e;
+  background: #f8ebe680;
+  transform: rotate(-8deg);
+}
+
+.decor-star {
+  right: 7%;
+  top: 13%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: #c0a66e;
+  background: #fbf3d980;
+  font-size: 28px;
+  transform: rotate(10deg);
+}
+
+.decor-chat {
+  right: 10%;
+  bottom: 8%;
+  width: 68px;
+  height: 68px;
+  border-radius: 18px 18px 18px 5px;
+  color: #9da68f;
+  background: #eef1e880;
+  font-size: 20px;
+  letter-spacing: 3px;
+  transform: rotate(7deg);
+}
+
+.decor-pencil {
+  left: calc(280px + 2%);
+  top: 16%;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  color: #8fa5bd;
+  background: #edf2f780;
+  font-size: 30px;
+  transform: rotate(-14deg);
+}
+
+.main,
+.layout > .main {
+  position: relative;
+  z-index: 1;
+}
+
+:root[data-theme="dark"] .background-icon {
+  border-color: #50574f;
+  background: #242722b8;
+  box-shadow: none;
+  opacity: .55;
+}
+
+:root[data-theme="dark"] .decor-book {
+  color: #c9897b;
+  background: #382b27b8;
+}
+
+:root[data-theme="dark"] .decor-star {
+  color: #baa56f;
+  background: #383426b8;
+}
+
+:root[data-theme="dark"] .decor-chat {
+  color: #9da88f;
+  background: #30342bb8;
+}
+
+:root[data-theme="dark"] .decor-pencil {
+  color: #93a9bf;
+  background: #293137b8;
+}
+
+@media (max-width: 800px) {
+  .layout > .sidebar {
+    z-index: 9;
+  }
+
+  .decor-book {
+    left: 5%;
+  }
+
+  .decor-pencil {
+    left: 3%;
+  }
+
+  .decor-star {
+    right: 4%;
+  }
+
+  .decor-chat {
+    right: 5%;
+  }
+}
+
 @media (max-width: 520px) {
   .theme-toggle {
     width: 38px;
