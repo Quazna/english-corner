@@ -25,7 +25,7 @@
     .eyebrow{margin:0 0 9px;color:#a39d91;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}.page-title{margin:0;font:700 clamp(28px,4vw,40px) var(--display);letter-spacing:-1.4px}.page-subtitle{margin:9px 0 25px;color:#868176;font-size:14px;line-height:1.6}
     .panel{padding:clamp(22px,4vw,38px);border:1px solid var(--line);border-radius:22px;background:var(--white);box-shadow:var(--shadow)}
     .selection-title{margin:0;font:700 clamp(21px,3vw,27px) var(--display);letter-spacing:-.6px}.selection-meta{margin:8px 0 23px;color:#8d887d;font-size:13px;line-height:1.6}.primary,.secondary{border-radius:12px;padding:12px 18px;font-weight:600;font-size:13px}.primary{border:1px solid #e8a195;background:#fbefeb;color:#c86656}.primary:hover:not(:disabled){background:#f7e4de}.primary:disabled{opacity:.45;cursor:not-allowed}.secondary{border:1px solid var(--line);background:#fffefa}.secondary:hover{border-color:#d7cfc1}
-    .quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;color:#8c877d;font-size:12px}.score{font-weight:600;color:#716d64}.track{height:5px;margin-bottom:24px;border-radius:10px;background:#ece8e0;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#e78371,#efbd79);transition:width .25s}.question-number{margin:0 0 10px;color:#a29b8f;font-size:11px}.question{margin:0 0 22px;font:700 clamp(20px,3.5vw,27px) var(--display);letter-spacing:-.6px;line-height:1.4}.options{display:grid;gap:10px}.option{display:flex;align-items:center;gap:13px;width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:#fffefa;text-align:left;font-size:14px;line-height:1.5;transition:.15s}.option:hover:not(:disabled){border-color:#e5aa9d;background:#fdf6f3}.letter{display:grid;flex:none;place-items:center;width:26px;height:26px;border-radius:8px;background:#f3f0e9;color:#817b6f;font-size:11px;font-weight:700}.option.correct{border-color:#89ad88;background:#f2f8ef}.option.correct .letter{background:#dcebd7;color:#476c46}.option.wrong{border-color:#e5a095;background:#fcf0ed}.option.wrong .letter{background:#f4ddd7;color:#ae5b4c}.feedback{margin-top:15px;padding:13px 15px;border-radius:12px;background:#f5f2eb;color:#716c61;font-size:13px;line-height:1.6}.feedback.good{background:#f1f7ef;color:#4f704d}.feedback.bad{background:#fcf0ed;color:#96584d}.controls{display:flex;justify-content:space-between;gap:10px;margin-top:22px}.controls .primary{margin-left:auto}.hidden{display:none!important}
+    .quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;color:#8c877d;font-size:12px}.score{font-weight:600;color:#716d64}.track{height:5px;margin-bottom:24px;border-radius:10px;background:#ece8e0;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#e78371,#efbd79);transition:width .25s}.question-number{margin:0 0 10px;color:#a29b8f;font-size:11px}.question{margin:0 0 22px;font:700 clamp(20px,3.5vw,27px) var(--display);letter-spacing:-.6px;line-height:1.4}.options{display:grid;gap:10px}.option{display:flex;align-items:center;gap:13px;width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:#fffefa;text-align:left;font-size:14px;line-height:1.5;transition:.15s}.option:hover:not(:disabled){border-color:#e5aa9d;background:#fdf6f3}.letter{display:grid;flex:none;place-items:center;width:26px;height:26px;border-radius:8px;background:#f3f0e9;color:#817b6f;font-size:11px;font-weight:700}.option.correct{border-color:#89ad88;background:#f2f8ef}.option.correct .letter{background:#dcebd7;color:#476c46}.option.wrong{border-color:#e5a095;background:#fcf0ed}.option.wrong .letter{background:#f4ddd7;color:#ae5b4c}.feedback{margin-top:15px;padding:13px 15px;border-radius:12px;background:#f5f2eb;color:#716c61;font-size:13px;line-height:1.6}.feedback.good{background:#f1f7ef;color:#4f704d}.feedback.bad{background:#fcf0ed;color:#96584d}.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:22px}.controls-actions{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.hidden{display:none!important}
     .fill-answer{display:flex;gap:10px;align-items:stretch}.fill-answer input{flex:1;min-width:0;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fffefa;color:var(--ink);font:500 15px var(--sans)}.fill-answer input:focus{outline:3px solid #e7837133;border-color:#e8a195}.fill-answer input:disabled{background:#f7f4ed;color:#716d64}.fill-hint{margin:0 0 11px;color:#8c877d;font-size:12px}
     .result{text-align:center;padding:18px 0 8px}.result-score{margin:14px 0 3px;color:var(--coral-dark);font:800 56px var(--display);letter-spacing:-2px}.result p{color:#888276;line-height:1.6}.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:23px}.result-actions a{text-decoration:none}
     .sidebar-backdrop{display:none;position:fixed;inset:72px 0 0;z-index:8;border:0;background:#28272342}
@@ -97,7 +97,7 @@
             <div class="options" id="options"></div>
             <div class="hidden" id="fillAnswerArea"><p class="fill-hint">Nhập từ hoặc cụm từ tiếng Anh còn thiếu.</p><div class="fill-answer"><input id="fillInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Câu trả lời của bạn" aria-label="Điền từ còn thiếu"><button class="primary" id="submitFill" type="button">Trả lời</button></div></div>
             <div id="feedback" class="feedback hidden" aria-live="polite"></div>
-            <div class="controls"><button class="secondary" id="prev" type="button">← Trước</button><button class="primary" id="next" type="button">Tiếp theo →</button></div>
+            <div class="controls"><button class="secondary" id="prev" type="button">← Trước</button><div class="controls-actions"><button class="secondary" id="skip" type="button">Bỏ qua &amp; xem đáp án</button><button class="primary" id="next" type="button">Tiếp theo →</button></div></div>
           </div>
         </section>
         <section id="result" class="hidden">
@@ -117,6 +117,7 @@
   <script>
     const decks = window.APP_DATA.decks;
     const bank = window.APP_DATA.quiz;
+    const SKIPPED = Symbol('skipped');
     const state = {deck:0,lesson:null,openDeck:0,questions:[],answers:[],index:0};
     const $=selector=>document.querySelector(selector);
     const courses=$('#courses');
@@ -244,58 +245,88 @@
       $('#fill').style.width=`${(state.index+1)/state.questions.length*100}%`;
       $('#questionNumber').textContent=`${question.type==='fill'?'ĐIỀN TỪ':'TRẮC NGHIỆM'} · CÂU ${String(state.index+1).padStart(2,'0')}`;
       $('#question').textContent=question.q;
-      const isFill=question.type==='fill',answered=state.answers[state.index]!==null;
+      const isFill=question.type==='fill',answer=state.answers[state.index],answered=answer!==null,isSkipped=answer===SKIPPED;
       $('#options').classList.toggle('hidden',isFill);
       $('#fillAnswerArea').classList.toggle('hidden',!isFill);
       if(isFill){
         const input=$('#fillInput'),submit=$('#submitFill');
-        input.value=answered?state.answers[state.index]:'';input.disabled=answered;submit.disabled=answered;
+        input.value=answered&&!isSkipped?answer:'';
+        input.placeholder=isSkipped?'Đã bỏ qua':'Câu trả lời của bạn';
+        input.disabled=answered;submit.disabled=answered;
         submit.onclick=submitFillAnswer;
         input.onkeydown=event=>{if(event.key==='Enter')submitFillAnswer()};
       }else{
         $('#options').innerHTML=question.options.map((option,index)=>`<button class="option" type="button" data-option="${index}" ${answered?'disabled':''}><span class="letter">${'ABCD'[index]||index+1}</span><span>${esc(option)}</span></button>`).join('');
         $('#options').querySelectorAll('[data-option]').forEach(button=>button.onclick=()=>choose(Number(button.dataset.option)));
-        if(answered)markChoiceAnswer(question,state.answers[state.index]);
+        if(answered)markChoiceAnswer(question,answer);
       }
       $('#prev').disabled=state.index===0;
+      $('#skip').classList.toggle('hidden',answered);
       $('#next').textContent=state.index===state.questions.length-1?'Xem kết quả →':'Tiếp theo →';
       $('#feedback').className='feedback hidden';
-      if(state.answers[state.index]!==null)showFeedback();
+      if(answered)showFeedback();
     }
     function choose(choice){
       if(state.answers[state.index]!==null)return;
       state.answers[state.index]=choice;markChoiceAnswer(state.questions[state.index],choice);
+      $('#skip').classList.add('hidden');
       showFeedback();$('#score').textContent=`Đúng ${correctCount()}`;
+    }
+    function skipQuestion(){
+      if(state.answers[state.index]!==null)return;
+      state.answers[state.index]=SKIPPED;
+      const question=state.questions[state.index];
+      if(question.type==='fill'){
+        const input=$('#fillInput');
+        input.value='';input.placeholder='Đã bỏ qua';input.disabled=true;$('#submitFill').disabled=true;
+      }else{
+        markChoiceAnswer(question,SKIPPED);
+      }
+      $('#skip').classList.add('hidden');
+      showFeedback();
     }
     function markChoiceAnswer(question,choice){
       $('#options').querySelectorAll('.option').forEach((button,index)=>{
         button.disabled=true;
         if(index===question.answer)button.classList.add('correct');
-        if(index===choice&&choice!==question.answer)button.classList.add('wrong');
+        if(choice!==SKIPPED&&index===choice&&choice!==question.answer)button.classList.add('wrong');
       });
     }
     function normalizedFillAnswer(value){return String(value).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
-    function isCorrect(answer,question){return question.type==='fill'?normalizedFillAnswer(answer)===normalizedFillAnswer(question.answerText):answer===question.answer}
-    function correctCount(){return state.answers.filter((answer,index)=>answer!==null&&isCorrect(answer,state.questions[index])).length}
+    function isCorrect(answer,question){
+      if(answer===null||answer===SKIPPED)return false;
+      return question.type==='fill'?normalizedFillAnswer(answer)===normalizedFillAnswer(question.answerText):answer===question.answer;
+    }
+    function correctCount(){return state.answers.filter((answer,index)=>isCorrect(answer,state.questions[index])).length}
     function submitFillAnswer(){
       if(state.answers[state.index]!==null)return;
       const answer=$('#fillInput').value.trim();
       if(!answer){toast('Hãy nhập câu trả lời trước');$('#fillInput').focus();return}
       state.answers[state.index]=answer;$('#fillInput').disabled=true;$('#submitFill').disabled=true;
+      $('#skip').classList.add('hidden');
       showFeedback();$('#score').textContent=`Đúng ${correctCount()}`;
     }
     function showFeedback(){
-      const question=state.questions[state.index],feedback=$('#feedback');
-      feedback.classList.remove('hidden');
-      const correct=isCorrect(state.answers[state.index],question);
+      const question=state.questions[state.index],feedback=$('#feedback'),answer=state.answers[state.index];
+      feedback.classList.remove('hidden','good','bad');
+      if(answer===SKIPPED){
+        const answerLabel=question.type==='fill'?question.answerText:question.options[question.answer];
+        const why=question.why||'';
+        const hasAnswerPrefix=/^(Đáp án:|The answer is\b)/i.test(why);
+        feedback.textContent=hasAnswerPrefix?`Đã bỏ qua. ${why}`:`Đã bỏ qua. Đáp án: ${answerLabel}.${why?' '+why:''}`;
+        return;
+      }
+      const correct=isCorrect(answer,question);
       feedback.classList.toggle('good',correct);feedback.classList.toggle('bad',!correct);
       feedback.textContent=`${correct?'Chính xác.':'Chưa đúng.'} ${question.why||''}`;
     }
     function finish(){
       const score=correctCount();
+      const skipped=state.answers.filter(answer=>answer===SKIPPED).length;
       $('#quiz').classList.add('hidden');$('#result').classList.remove('hidden');
       $('#resultScore').textContent=`${score} / ${state.questions.length}`;
-      $('#resultText').textContent=score===state.questions.length?'Xuất sắc! Bạn đã trả lời đúng tất cả câu hỏi.':score>=state.questions.length*.7?'Làm tốt lắm! Hãy xem lại những câu bạn còn nhầm.':'Hãy ôn lại bài rồi thử lại nhé.';
+      const baseText=score===state.questions.length?'Xuất sắc! Bạn đã trả lời đúng tất cả câu hỏi.':score>=state.questions.length*.7?'Làm tốt lắm! Hãy xem lại những câu bạn còn nhầm.':'Hãy ôn lại bài rồi thử lại nhé.';
+      $('#resultText').textContent=skipped?`${baseText} (Đã bỏ qua ${skipped} câu.)`:baseText;
       const wrong=state.questions.filter((question,index)=>!isCorrect(state.answers[index],question));
       $('#wrongOnly').classList.toggle('hidden',!wrong.length);
       $('#wrongOnly').onclick=()=>begin(wrong);
@@ -305,7 +336,8 @@
     $('#start').onclick=startQuiz;
     $('#retry').onclick=startQuiz;
     $('#prev').onclick=()=>{if(state.index>0){state.index--;draw()}};
-    $('#next').onclick=()=>{if(state.answers[state.index]===null){toast('Hãy chọn một đáp án trước');return}if(state.index<state.questions.length-1){state.index++;draw()}else finish()};
+    $('#skip').onclick=skipQuestion;
+    $('#next').onclick=()=>{if(state.answers[state.index]===null)state.answers[state.index]=SKIPPED;if(state.index<state.questions.length-1){state.index++;draw()}else finish()};
     $('#menuBtn').onclick=openSidebar;$('#closeMenu').onclick=closeSidebar;$('#sidebarBackdrop').onclick=closeSidebar;
     renderSidebar();updateSetup();
   </script>
