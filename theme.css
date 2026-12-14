@@ -253,6 +253,86 @@
   background: #383c36;
 }
 
+:root[data-theme="dark"] .streak {
+  background: #362e20;
+  border-color: #635133;
+  color: #f3c87b;
+}
+
+:root[data-theme="dark"] .streak:hover {
+  background: #423726;
+  border-color: #7c643e;
+}
+
+:root[data-theme="dark"] .side-progress-btn,
+:root[data-theme="dark"] .dashboard-hero,
+:root[data-theme="dark"] .stat-card,
+:root[data-theme="dark"] .course-progress-card,
+:root[data-theme="dark"] .status-pill,
+:root[data-theme="dark"] .grammar-complete-btn,
+:root[data-theme="dark"] .dashboard-secondary {
+  background: var(--white);
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .side-progress-btn:hover,
+:root[data-theme="dark"] .grammar-complete-btn:hover,
+:root[data-theme="dark"] .dashboard-secondary:hover {
+  background: #2c302a;
+  border-color: #555b52;
+}
+
+:root[data-theme="dark"] .side-progress-btn.active,
+:root[data-theme="dark"] .dashboard-primary {
+  background: #402a26;
+  border-color: #805044;
+  color: #ffb2a2;
+}
+
+:root[data-theme="dark"] .dashboard-primary:hover {
+  background: #52352e;
+}
+
+:root[data-theme="dark"] .course-progress-item,
+:root[data-theme="dark"] .selection-progress {
+  background: #282b27;
+  border-color: var(--line);
+  color: #cfccc2;
+}
+
+:root[data-theme="dark"] .dashboard-subtitle,
+:root[data-theme="dark"] .dashboard-eyebrow,
+:root[data-theme="dark"] .stat-label,
+:root[data-theme="dark"] .stat-note,
+:root[data-theme="dark"] .course-progress-meta,
+:root[data-theme="dark"] .reset-progress-btn {
+  color: #aaa69b;
+}
+
+:root[data-theme="dark"] .course-progress-card h2 {
+  color: #f0a08e;
+}
+
+:root[data-theme="dark"] .status-pill.done,
+:root[data-theme="dark"] .grammar-complete-btn.completed,
+:root[data-theme="dark"] .lesson-best {
+  background: #243428;
+  border-color: #547653;
+  color: #c6e1c1;
+}
+
+:root[data-theme="dark"] .lesson-status.done {
+  color: #8cc489;
+}
+
+:root[data-theme="dark"] .result-badge,
+:root[data-theme="dark"] .fill-hint-box {
+  background: #3a301e;
+  border-color: #715b31;
+  color: #f4d08a;
+}
+
 :root[data-theme="dark"] .theme-toggle {
   color: #f0eee8;
   background: #292c28;

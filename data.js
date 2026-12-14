@@ -400,6 +400,8 @@ for (const group of grammarDeck.groups) {
       type: 'fill',
       q: `Điền dạng đúng vào chỗ trống: ${lesson.practice.prompt}`,
       answerText: lesson.practice.answer,
+      hintMeaning: lesson.example.vi,
+      hintPattern: lesson.pattern,
       why: `Đáp án: ${lesson.practice.answer}. ${lesson.theory}`
     });
   }

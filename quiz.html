@@ -26,7 +26,7 @@
     .panel{padding:clamp(22px,4vw,38px);border:1px solid var(--line);border-radius:22px;background:var(--white);box-shadow:var(--shadow)}
     .selection-title{margin:0;font:700 clamp(21px,3vw,27px) var(--display);letter-spacing:-.6px}.selection-meta{margin:8px 0 23px;color:#8d887d;font-size:13px;line-height:1.6}.primary,.secondary{border-radius:12px;padding:12px 18px;font-weight:600;font-size:13px}.primary{border:1px solid #e8a195;background:#fbefeb;color:#c86656}.primary:hover:not(:disabled){background:#f7e4de}.primary:disabled{opacity:.45;cursor:not-allowed}.secondary{border:1px solid var(--line);background:#fffefa}.secondary:hover{border-color:#d7cfc1}
     .quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;color:#8c877d;font-size:12px}.score{font-weight:600;color:#716d64}.track{height:5px;margin-bottom:24px;border-radius:10px;background:#ece8e0;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#e78371,#efbd79);transition:width .25s}.question-number{margin:0 0 10px;color:#a29b8f;font-size:11px}.question{margin:0 0 22px;font:700 clamp(20px,3.5vw,27px) var(--display);letter-spacing:-.6px;line-height:1.4}.options{display:grid;gap:10px}.option{display:flex;align-items:center;gap:13px;width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:#fffefa;text-align:left;font-size:14px;line-height:1.5;transition:.15s}.option:hover:not(:disabled){border-color:#e5aa9d;background:#fdf6f3}.letter{display:grid;flex:none;place-items:center;width:26px;height:26px;border-radius:8px;background:#f3f0e9;color:#817b6f;font-size:11px;font-weight:700}.option.correct{border-color:#89ad88;background:#f2f8ef}.option.correct .letter{background:#dcebd7;color:#476c46}.option.wrong{border-color:#e5a095;background:#fcf0ed}.option.wrong .letter{background:#f4ddd7;color:#ae5b4c}.feedback{margin-top:15px;padding:13px 15px;border-radius:12px;background:#f5f2eb;color:#716c61;font-size:13px;line-height:1.6}.feedback.good{background:#f1f7ef;color:#4f704d}.feedback.bad{background:#fcf0ed;color:#96584d}.controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:22px}.controls-actions{display:flex;flex-wrap:wrap;gap:10px;margin-left:auto}.hidden{display:none!important}
-    .fill-answer{display:flex;gap:10px;align-items:stretch}.fill-answer input{flex:1;min-width:0;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fffefa;color:var(--ink);font:500 15px var(--sans)}.fill-answer input:focus{outline:3px solid #e7837133;border-color:#e8a195}.fill-answer input:disabled{background:#f7f4ed;color:#716d64}.fill-hint{margin:0 0 11px;color:#8c877d;font-size:12px}
+    .fill-answer{display:flex;gap:10px;align-items:stretch}.fill-answer input{flex:1;min-width:0;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#fffefa;color:var(--ink);font:500 15px var(--sans)}.fill-answer input:focus{outline:3px solid #e7837133;border-color:#e8a195}.fill-answer input:disabled{background:#f7f4ed;color:#716d64}.fill-hint{margin:0 0 11px;color:#8c877d;font-size:12px;line-height:1.55}.fill-hint-box{margin:0 0 12px;padding:11px 14px;border:1px solid #ebd7b3;border-radius:12px;background:#fbf6ea;color:#705c36;font-size:13px;line-height:1.6}.fill-hint-line+.fill-hint-line{margin-top:4px}.fill-hint-mask{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.8px}.secondary:disabled{opacity:.45;cursor:not-allowed}
     .result{text-align:center;padding:18px 0 8px}.result-score{margin:14px 0 3px;color:var(--coral-dark);font:800 56px var(--display);letter-spacing:-2px}.result p{color:#888276;line-height:1.6}.result-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:23px}.result-actions a{text-decoration:none}
     .sidebar-backdrop{display:none;position:fixed;inset:72px 0 0;z-index:8;border:0;background:#28272342}
     .sidebar-backdrop.visible{display:block}
@@ -51,6 +51,11 @@
     .lesson.selected{background:var(--tab-soft);color:var(--tab-accent);box-shadow:inset 3px 0 var(--tab-accent),0 2px 8px #40341c0c;font-weight:700}
     .lesson-count{padding:3px 7px;border-radius:999px;background:#efede7;color:#6e6a61;font-size:10px;font-weight:700}
     .lesson.selected .lesson-count{background:var(--tab-count);color:var(--tab-accent)}
+    .lesson-status{font-size:11px;font-weight:800;flex:none;line-height:1}
+    .lesson-status.done{color:#4d7b4b}
+    .lesson-best{padding:2px 6px;border-radius:999px;background:#eef5eb;color:#476c46;font-size:10px;font-weight:700}
+    .selection-progress{margin:-10px 0 20px;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#f8f5ee;color:#666258;font-size:12px;line-height:1.5}
+    .result-badge{display:inline-block;margin-bottom:10px;padding:6px 12px;border-radius:999px;background:#fff4d8;border:1px solid #ebd193;color:#8a621c;font-size:12px;font-weight:700}
   </style>
   <link rel="stylesheet" href="theme.css" />
 </head>
@@ -84,6 +89,7 @@
             <p class="eyebrow" id="selectionKind">Bài đang chọn</p>
             <h2 class="selection-title" id="selectionTitle"></h2>
             <p class="selection-meta" id="selectionMeta"></p>
+            <p class="selection-progress hidden" id="selectionProgress"></p>
             <button class="primary" id="start" type="button">Bắt đầu quiz →</button>
           </div>
         </section>
@@ -95,7 +101,7 @@
             <p class="question-number" id="questionNumber"></p>
             <h2 class="question" id="question"></h2>
             <div class="options" id="options"></div>
-            <div class="hidden" id="fillAnswerArea"><p class="fill-hint">Nhập từ hoặc cụm từ tiếng Anh còn thiếu.</p><div class="fill-answer"><input id="fillInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Câu trả lời của bạn" aria-label="Điền từ còn thiếu"><button class="primary" id="submitFill" type="button">Trả lời</button></div></div>
+            <div class="hidden" id="fillAnswerArea"><p class="fill-hint" id="fillHintMeta">Nhập từ hoặc cụm từ tiếng Anh còn thiếu.</p><div class="fill-hint-box hidden" id="fillHintBox" aria-live="polite"></div><div class="fill-answer"><input id="fillInput" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Câu trả lời của bạn" aria-label="Điền từ còn thiếu"><button class="secondary" id="hintBtn" type="button">💡 Gợi ý</button><button class="primary" id="submitFill" type="button">Trả lời</button></div></div>
             <div id="feedback" class="feedback hidden" aria-live="polite"></div>
             <div class="controls"><button class="secondary" id="prev" type="button">← Trước</button><div class="controls-actions"><button class="secondary" id="skip" type="button">Bỏ qua &amp; xem đáp án</button><button class="primary" id="next" type="button">Tiếp theo →</button></div></div>
           </div>
@@ -103,6 +109,7 @@
         <section id="result" class="hidden">
           <div class="panel result">
             <p class="eyebrow">Hoàn thành</p><h1 class="page-title">Kết quả của bạn</h1>
+            <div class="result-badge hidden" id="resultBadge"></div>
             <div class="result-score" id="resultScore"></div><p id="resultText"></p>
             <div class="result-actions"><button class="primary" id="retry" type="button">Làm lại bài này</button><button class="secondary" id="wrongOnly" type="button">Ôn câu sai</button><a class="secondary" href="index.html">Về học bài</a></div>
           </div>
@@ -114,11 +121,13 @@
   <script src="book-vocabulary.js"></script>
   <script src="grammar1.js"></script>
   <script src="data.js"></script>
+  <script src="progress.js"></script>
   <script>
     const decks = window.APP_DATA.decks;
     const bank = window.APP_DATA.quiz;
+    const progress = window.APP_PROGRESS;
     const SKIPPED = Symbol('skipped');
-    const state = {deck:0,lesson:null,openDeck:0,questions:[],answers:[],index:0};
+    const state = {deck:0,lesson:null,openDeck:0,questions:[],answers:[],hints:[],index:0,isWrongOnly:false};
     const $=selector=>document.querySelector(selector);
     const courses=$('#courses');
     const esc=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -127,8 +136,11 @@
     const requestedDeck=decks.findIndex(deck=>deck.title===requestedParams.get('course'));
     if(requestedDeck>=0){
       state.deck=requestedDeck;state.openDeck=requestedDeck;
-      const requestedUnit=Number(requestedParams.get('lesson'));
-      if(requestedUnit)state.lesson=lessonsOf(decks[requestedDeck]).findIndex(lesson=>lesson.unit===requestedUnit);
+      const requestedLesson=requestedParams.get('lesson');
+      if(requestedLesson){
+        const requestedUnit=Number(requestedLesson);
+        state.lesson=lessonsOf(decks[requestedDeck]).findIndex(lesson=>(Number.isFinite(requestedUnit)&&lesson.unit===requestedUnit)||lesson.name===requestedLesson);
+      }
       if(state.lesson<0)state.lesson=null;
     }
     function lessonRows(deck,deckIndex){
@@ -142,7 +154,12 @@
     }
     function lessonButton(lesson,deckIndex,index){
       const selected=state.deck===deckIndex&&state.lesson===index;
-      return `<button class="lesson ${selected?'selected':''}" type="button" data-lesson="${deckIndex},${index}"><span class="lesson-name">${esc(lesson.name)}</span><span class="lesson-count">${lesson.cards?.length??bank.filter(question=>question.topic===decks[deckIndex].title&&question.lesson===lesson.name).length}</span></button>`;
+      const deckTitle=decks[deckIndex].title;
+      const entry=progress.getLessonProgress(deckTitle,lesson.name);
+      const status=entry?.completed?'<span class="lesson-status done" title="Đã hoàn thành">✓</span>':'';
+      const best=entry?.bestScore!==null&&entry?.bestScore!==undefined?`<span class="lesson-best">${entry.bestScore}%</span>`:'';
+      const count=lesson.cards?.length??bank.filter(question=>question.topic===deckTitle&&question.lesson===lesson.name).length;
+      return `<button class="lesson ${selected?'selected':''}" type="button" data-lesson="${deckIndex},${index}">${status}<span class="lesson-name">${esc(lesson.name)}</span>${best}<span class="lesson-count">${count}</span></button>`;
     }
     function renderSidebar(){
       courses.innerHTML=decks.map((deck,index)=>{
@@ -172,7 +189,7 @@
         let sentence=String(card[3]||'');
         if(!sentence.includes(card[0]))sentence=`The English word “${card[0]}” means “${card[2]}”.`;
         sentence=sentence.replace(card[0],'________');
-        return {type:'fill',q:`Fill in the blank (${card[2]}): ${sentence}`,answerText:card[0],why:`The answer is “${card[0]}” — ${card[2]}.`};
+        return {type:'fill',q:`Fill in the blank (${card[2]}): ${sentence}`,answerText:card[0],hintIpa:card[1]||'',why:`The answer is “${card[0]}” — ${card[2]}.`};
       });
     }
     function lessonQuestionPool(lesson,deck){
@@ -211,6 +228,27 @@
       $('#selectionTitle').textContent=lesson?lesson.name:`Ôn tập ${deck.title}`;
       const formats=deck.title==='Vocabulary-Elementary'?'trắc nghiệm và điền từ':deck.title==='Grammar-1'?'điền từ':'trắc nghiệm';
       $('#selectionMeta').textContent=lesson?`${pool.length} câu hỏi trong bài này, gồm ${formats}. Mỗi lượt làm tối đa 10 câu.`:`${pool.length} câu hỏi từ các bài trong mục này, gồm ${formats}. Mỗi lượt làm tối đa 10 câu.`;
+      const prog=$('#selectionProgress');
+      if(lesson){
+        const entry=progress.getLessonProgress(deck.title,lesson.name);
+        if(entry&&entry.quizAttempts>0){
+          prog.textContent=`Đã làm ${entry.quizAttempts} lần · Gần nhất: ${entry.lastCorrect}/${entry.lastTotal} (${entry.lastScore}%) · Cao nhất: ${entry.bestScore}%${entry.completed?' · ✓ Đã hoàn thành':''}`;
+          prog.classList.remove('hidden');
+        }else if(entry?.completed){
+          prog.textContent='✓ Bạn đã hoàn thành phần học của bài này.';
+          prog.classList.remove('hidden');
+        }else{
+          prog.classList.add('hidden');
+        }
+      }else{
+        const courseQuiz=progress.getCourseQuizProgress(deck.title);
+        if(courseQuiz&&courseQuiz.attempts>0){
+          prog.textContent=`Quiz tổng hợp: đã làm ${courseQuiz.attempts} lần · Gần nhất: ${courseQuiz.lastCorrect}/${courseQuiz.lastTotal} (${courseQuiz.lastScore}%) · Cao nhất: ${courseQuiz.bestScore}%`;
+          prog.classList.remove('hidden');
+        }else{
+          prog.classList.add('hidden');
+        }
+      }
       $('#start').disabled=!pool.length;
     }
     function shuffle(items){
@@ -221,8 +259,8 @@
     function showSetup(){$('#setup').classList.remove('hidden');$('#quiz').classList.add('hidden');$('#result').classList.add('hidden');}
     function closeSidebar(){$('#sidebar').classList.remove('visible');$('#sidebarBackdrop').classList.remove('visible')}
     function openSidebar(){$('#sidebar').classList.add('visible');$('#sidebarBackdrop').classList.add('visible')}
-    function begin(list){
-      state.questions=list;state.answers=Array(list.length).fill(null);state.index=0;
+    function begin(list,isWrongOnly=false){
+      state.questions=list;state.answers=Array(list.length).fill(null);state.hints=Array(list.length).fill(0);state.index=0;state.isWrongOnly=isWrongOnly;
       $('#setup').classList.add('hidden');$('#result').classList.add('hidden');$('#quiz').classList.remove('hidden');
       $('#quizTopic').textContent=selectedLesson()?.name||selectedDeck().title;
       draw();window.scrollTo({top:0,behavior:'smooth'});
@@ -249,12 +287,14 @@
       $('#options').classList.toggle('hidden',isFill);
       $('#fillAnswerArea').classList.toggle('hidden',!isFill);
       if(isFill){
-        const input=$('#fillInput'),submit=$('#submitFill');
+        const input=$('#fillInput'),submit=$('#submitFill'),hintBtn=$('#hintBtn');
         input.value=answered&&!isSkipped?answer:'';
         input.placeholder=isSkipped?'Đã bỏ qua':'Câu trả lời của bạn';
         input.disabled=answered;submit.disabled=answered;
         submit.onclick=submitFillAnswer;
+        hintBtn.onclick=revealFillHint;
         input.onkeydown=event=>{if(event.key==='Enter')submitFillAnswer()};
+        renderFillHints(question,answered);
       }else{
         $('#options').innerHTML=question.options.map((option,index)=>`<button class="option" type="button" data-option="${index}" ${answered?'disabled':''}><span class="letter">${'ABCD'[index]||index+1}</span><span>${esc(option)}</span></button>`).join('');
         $('#options').querySelectorAll('[data-option]').forEach(button=>button.onclick=()=>choose(Number(button.dataset.option)));
@@ -272,6 +312,64 @@
       $('#skip').classList.add('hidden');
       showFeedback();$('#score').textContent=`Đúng ${correctCount()}`;
     }
+    function maskAnswer(text,level){
+      return String(text).replace(/[A-Za-zÀ-ÖØ-öø-ÿ]+/g,word=>{
+        const len=word.length;
+        if(len<=1)return '_';
+        if(level===1||len<=2)return word[0]+'_'.repeat(len-1);
+        if(len===3)return word[0]+'_'+word[2];
+        const head=Math.min(2,Math.ceil(len*.35));
+        const tail=len>=5?1:0;
+        return word.slice(0,head)+'_'.repeat(len-head-tail)+(tail?word.slice(-tail):'');
+      });
+    }
+    function fillHintSteps(question){
+      const steps=[];
+      const context=[];
+      if(question.hintPattern)context.push(`Cấu trúc: ${question.hintPattern}`);
+      if(question.hintIpa)context.push(`Phát âm: /${question.hintIpa}/`);
+      if(context.length)steps.push({kind:'context',text:context.join(' · ')});
+      const mask1=maskAnswer(question.answerText,1);
+      steps.push({kind:'mask',label:'Chữ cái gợi ý',value:mask1});
+      const mask2=maskAnswer(question.answerText,2);
+      if(mask2!==mask1)steps.push({kind:'mask',label:'Chữ cái gợi ý',value:mask2});
+      return steps;
+    }
+    function fillMetaText(question){
+      const words=String(question.answerText).replace(/;/g,' ').trim().split(/\s+/).filter(Boolean);
+      const letters=String(question.answerText).replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g,'').length;
+      const blankCount=(String(question.q).match(/_{3,}/g)||[]).length;
+      const parts=[`${words.length} từ`,`${letters} chữ cái`];
+      if(blankCount>1)parts.unshift(`${blankCount} chỗ trống`);
+      if(question.hintMeaning)return `Gợi ý nghĩa: “${question.hintMeaning}” (${parts.join(', ')}).`;
+      return `Nhập từ hoặc cụm từ tiếng Anh còn thiếu (${parts.join(', ')}).`;
+    }
+    function renderFillHints(question,answered){
+      $('#fillHintMeta').textContent=fillMetaText(question);
+      const steps=fillHintSteps(question);
+      const level=Math.min(state.hints[state.index]||0,steps.length);
+      const box=$('#fillHintBox'),hintBtn=$('#hintBtn');
+      const revealed=steps.slice(0,level);
+      const contextStep=revealed.find(step=>step.kind==='context');
+      const maskStep=[...revealed].reverse().find(step=>step.kind==='mask');
+      const lines=[];
+      if(contextStep)lines.push(`<div class="fill-hint-line">${esc(contextStep.text)}</div>`);
+      if(maskStep)lines.push(`<div class="fill-hint-line">${esc(maskStep.label)}: <span class="fill-hint-mask">${esc(maskStep.value)}</span></div>`);
+      box.innerHTML=lines.join('');
+      box.classList.toggle('hidden',!lines.length);
+      hintBtn.classList.toggle('hidden',answered);
+      hintBtn.disabled=answered||level>=steps.length;
+      hintBtn.textContent=level===0?'💡 Gợi ý':level<steps.length?'💡 Gợi ý thêm':'💡 Đã hết gợi ý';
+    }
+    function revealFillHint(){
+      const question=state.questions[state.index];
+      if(!question||question.type!=='fill'||state.answers[state.index]!==null)return;
+      const steps=fillHintSteps(question);
+      if((state.hints[state.index]||0)>=steps.length)return;
+      state.hints[state.index]=(state.hints[state.index]||0)+1;
+      renderFillHints(question,false);
+      $('#fillInput').focus();
+    }
     function skipQuestion(){
       if(state.answers[state.index]!==null)return;
       state.answers[state.index]=SKIPPED;
@@ -279,6 +377,7 @@
       if(question.type==='fill'){
         const input=$('#fillInput');
         input.value='';input.placeholder='Đã bỏ qua';input.disabled=true;$('#submitFill').disabled=true;
+        renderFillHints(question,true);
       }else{
         markChoiceAnswer(question,SKIPPED);
       }
@@ -303,6 +402,7 @@
       const answer=$('#fillInput').value.trim();
       if(!answer){toast('Hãy nhập câu trả lời trước');$('#fillInput').focus();return}
       state.answers[state.index]=answer;$('#fillInput').disabled=true;$('#submitFill').disabled=true;
+      renderFillHints(state.questions[state.index],true);
       $('#skip').classList.add('hidden');
       showFeedback();$('#score').textContent=`Đúng ${correctCount()}`;
     }
@@ -323,13 +423,24 @@
     function finish(){
       const score=correctCount();
       const skipped=state.answers.filter(answer=>answer===SKIPPED).length;
+      let badgeText='';
+      if(!state.isWrongOnly){
+        const saved=progress.recordQuizResult(selectedDeck().title,selectedLesson()?.name||null,score,state.questions.length);
+        if(saved.isNewBest&&score>0)badgeText=`🏆 Kỷ lục mới: ${saved.pct}%`;
+        renderSidebar();updateSetup();
+      }else{
+        progress.touchStreakOnly();
+      }
+      const badge=$('#resultBadge');
+      badge.textContent=badgeText;
+      badge.classList.toggle('hidden',!badgeText);
       $('#quiz').classList.add('hidden');$('#result').classList.remove('hidden');
       $('#resultScore').textContent=`${score} / ${state.questions.length}`;
       const baseText=score===state.questions.length?'Xuất sắc! Bạn đã trả lời đúng tất cả câu hỏi.':score>=state.questions.length*.7?'Làm tốt lắm! Hãy xem lại những câu bạn còn nhầm.':'Hãy ôn lại bài rồi thử lại nhé.';
       $('#resultText').textContent=skipped?`${baseText} (Đã bỏ qua ${skipped} câu.)`:baseText;
       const wrong=state.questions.filter((question,index)=>!isCorrect(state.answers[index],question));
       $('#wrongOnly').classList.toggle('hidden',!wrong.length);
-      $('#wrongOnly').onclick=()=>begin(wrong);
+      $('#wrongOnly').onclick=()=>begin(wrong,true);
       window.scrollTo({top:0,behavior:'smooth'});
     }
     function toast(message){const element=$('#toast');element.textContent=message;element.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>element.classList.remove('show'),1700)}

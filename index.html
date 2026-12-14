@@ -55,7 +55,52 @@
   </style>
   <style>
     .grammar-panel{width:min(100%,840px);display:flex;flex-direction:column;gap:18px}.grammar-heading{width:100%;padding:8px 2px 2px}.grammar-eyebrow{margin:0 0 9px;color:#a49d91;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}.grammar-title{margin:0;font:700 clamp(26px,4vw,38px) var(--display);letter-spacing:-1.2px;line-height:1.2}.grammar-summary{max-width:720px;color:#706d63;font-size:15px;line-height:1.8;margin:10px 0 0}.grammar-block{border:1px solid var(--line);border-radius:19px;background:var(--white);padding:24px 26px;box-shadow:0 8px 25px #51442a08}.grammar-block h2{font:700 13px var(--display);letter-spacing:.4px;margin:0 0 13px;color:#9a6659;text-transform:uppercase}.grammar-pattern{font:600 16px var(--display);line-height:1.65;color:#4b4942;padding:15px 17px;border-radius:12px;background:#f8f2e9}.grammar-example{font-size:16px;line-height:1.7;margin:0;color:#393831}.grammar-example-vi{font-size:13px;line-height:1.7;color:#898477;margin:6px 0 0}.grammar-quiz-link{align-self:flex-start;text-decoration:none;border:1px solid #e8a195;background:#fbefeb;color:#c76859;border-radius:13px;padding:13px 17px;font-size:13px;font-weight:700}.grammar-quiz-link:hover{background:#f8e4de}
-    @media(max-width:480px){.grammar-panel{gap:13px}.grammar-block{padding:19px 17px;border-radius:16px}.grammar-summary{font-size:14px}.grammar-pattern{font-size:14px;padding:13px}.grammar-example{font-size:15px}}
+    .grammar-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .grammar-complete-btn{border:1px solid var(--line);background:var(--white);color:#5e5b52;border-radius:13px;padding:13px 17px;font-size:13px;font-weight:700;transition:background .15s,border-color .15s,color .15s}
+    .grammar-complete-btn:hover{border-color:#c9c1b2;background:#f5f1e8}
+    .grammar-complete-btn.completed{border-color:#89ad88;background:#f1f7ef;color:#476c46}
+    .streak{border:1px solid #ebd7b3;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+    .streak:hover{background:#f7e5c6;border-color:#dfc08d}
+    .side-progress-btn{width:100%;margin-bottom:12px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--white);color:#5b584f;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:background .15s,border-color .15s}
+    .side-progress-btn:hover{border-color:#d6cfc3;background:#f4efe6}
+    .side-progress-btn.active{border-color:#e8a195;background:#fbefeb;color:#b9594c}
+    .lesson-status{font-size:11px;font-weight:800;flex:none;line-height:1}
+    .lesson-status.done{color:#4d7b4b}
+    .lesson-status.active{color:var(--coral-dark)}
+    .session-meta-pills{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+    .status-pill{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:#757168;font-size:11px;font-weight:600}
+    .status-pill.done{border-color:#a3c2a1;background:#f1f7ef;color:#476c46}
+    .progress-dashboard{width:min(100%,840px);display:flex;flex-direction:column;gap:20px}
+    .dashboard-hero{border:1px solid var(--line);border-radius:22px;background:var(--white);box-shadow:var(--shadow);padding:clamp(22px,4vw,32px)}
+    .dashboard-eyebrow{margin:0 0 8px;color:#a39d91;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+    .dashboard-title{margin:0;font:700 clamp(24px,3.5vw,32px) var(--display);letter-spacing:-1px;line-height:1.25}
+    .dashboard-subtitle{margin:8px 0 20px;color:#7e796e;font-size:14px;line-height:1.6}
+    .dashboard-actions{display:flex;flex-wrap:wrap;gap:10px}
+    .dashboard-primary{border:1px solid #e8a195;background:#fbefeb;color:#c76859;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:700;text-decoration:none}
+    .dashboard-primary:hover{background:#f7e4de}
+    .dashboard-secondary{border:1px solid var(--line);background:var(--white);color:#666259;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:600;text-decoration:none}
+    .dashboard-secondary:hover{border-color:#d7cfc1}
+    .stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .stat-card{border:1px solid var(--line);border-radius:16px;background:var(--white);padding:16px 17px;box-shadow:0 6px 20px #51442a08}
+    .stat-label{font-size:11px;font-weight:700;color:#999386;text-transform:uppercase;letter-spacing:.6px}
+    .stat-value{margin:7px 0 3px;font:800 24px var(--display);letter-spacing:-.7px;color:var(--ink)}
+    .stat-note{font-size:12px;color:#8c877c}
+    .course-progress-card{border:1px solid var(--line);border-radius:20px;background:var(--white);padding:20px 22px;box-shadow:0 8px 24px #51442a08}
+    .course-progress-card h2{margin:0 0 14px;font:700 13px var(--display);letter-spacing:.4px;color:#9a6659;text-transform:uppercase}
+    .course-progress-list{display:flex;flex-direction:column;gap:15px}
+    .course-progress-item{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fcfaf5}
+    .course-progress-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:14px;font-weight:700}
+    .course-progress-pct{font-size:12px;color:var(--coral-dark);font-weight:700}
+    .course-progress-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:9px;font-size:12px;color:#837e73}
+    .course-progress-links{display:flex;gap:10px;align-items:center}
+    .course-mini-link{border:0;background:transparent;padding:0;color:var(--coral-dark);font-size:12px;font-weight:700;text-decoration:none}
+    .course-mini-link:hover{text-decoration:underline}
+    .dashboard-footer{display:flex;justify-content:flex-end}
+    .reset-progress-btn{border:1px solid var(--line);background:transparent;color:#969084;border-radius:10px;padding:8px 12px;font-size:12px}
+    .reset-progress-btn:hover{border-color:#e5a095;color:#b9594c}
+    @media(max-width:760px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.streak-sep,#progressSummaryLabel{display:none}.streak{padding:7px 10px;font-size:12px}}
+    @media(max-width:480px){.grammar-panel{gap:13px}.grammar-block{padding:19px 17px;border-radius:16px}.grammar-summary{font-size:14px}.grammar-pattern{font-size:14px;padding:13px}.grammar-example{font-size:15px}.stat-grid{grid-template-columns:1fr 1fr;gap:9px}.stat-card{padding:13px}.stat-value{font-size:20px}}
   </style>
   <style>
     #courses>.course:nth-of-type(1){--tab-accent:#ae4f40;--tab-base:#fcf3f0;--tab-soft:#fae9e4;--tab-hover:#f5ddd6;--tab-count:#f2d9d1}
@@ -81,12 +126,14 @@
     <header class="topbar">
       <button class="icon-btn mobile-menu" id="menuBtn" aria-label="Mở danh sách bài học">☰ <span>Bài học</span></button>
       <a class="brand" href="index.html">English <span>Corner</span></a>
+      <button class="streak" id="progressBtn" type="button" title="Xem tiến độ học tập"><span aria-hidden="true">🔥</span><span id="streakLabel">0 ngày</span><span class="streak-sep" aria-hidden="true">·</span><span id="progressSummaryLabel">0/0 bài</span></button>
       <a class="subtle-btn" href="quiz.html" style="margin-left:auto;text-decoration:none">Kiểm tra kiến thức →</a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Chuyển sang giao diện tối" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Tối</span></button>
     </header>
     <div class="layout">
       <aside class="sidebar" id="sidebar">
         <div class="side-heading"><h2>BÀI HỌC</h2><button class="icon-btn sidebar-close" id="closeMenu" aria-label="Đóng danh sách bài học">×</button></div>
+        <button class="side-progress-btn active" id="sideProgressBtn" type="button"><span>📊 Tiến độ học tập</span><span id="sideProgressPct">0%</span></button>
         <div id="courses"></div>
       </aside>
       <div class="background-decor" aria-hidden="true">
@@ -102,30 +149,143 @@
   <script src="book-vocabulary.js"></script>
   <script src="grammar1.js"></script>
   <script src="data.js"></script>
+  <script src="progress.js"></script>
   <script>
     const decks = window.APP_DATA.decks;
-    const state={deck:0,lesson:null,index:0,cards:[],originalCards:[],shuffled:false,flipped:false,openDeck:0};
+    const progress = window.APP_PROGRESS;
+    const state={deck:0,lesson:null,index:0,cards:[],originalCards:[],shuffled:false,flipped:false,openDeck:0,confirmReset:false};
     const courses=document.querySelector('#courses'),main=document.querySelector('#main');
     function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
     function deckLessons(deck){return deck.groups?deck.groups.flatMap(group=>group.lessons):deck.lessons}
-    function renderLessonButtons(lessons,deckIndex,start=0){return lessons.map((l,i)=>{const li=start+i;const count=l.cards?.length??(l.type==='grammar'?1:0);return `<button class="lesson ${state.deck===deckIndex&&state.lesson===li?'selected':''}" data-lesson="${deckIndex},${li}"><span>${l.name}</span><span class="lesson-count">${count}</span></button>`}).join('')}
-    function renderGroupedLessons(deck,deckIndex){if(!deck.groups)return renderLessonButtons(deck.lessons,deckIndex);let offset=0;return deck.groups.map(group=>{const html=`<div class="lesson-group-title">${group.title}</div>${renderLessonButtons(group.lessons,deckIndex,offset)}`;offset+=group.lessons.length;return html}).join('')}
-    function renderCourses(){courses.innerHTML=decks.map((d,di)=>`<section class="course ${state.openDeck===di?'open':''}"><button class="course-head ${state.deck===di?'active':''}" data-deck="${di}"><span class="course-title">${d.title}</span><span class="chevron">⌄</span></button><div class="lesson-list">${renderGroupedLessons(d,di)}</div></section>`).join('');
+    function updateTopProgress(){
+      const summary=progress.getSummary(decks);
+      const pct=summary.totalLessons?Math.round(summary.completedLessons/summary.totalLessons*100):0;
+      document.querySelector('#streakLabel').textContent=`${summary.streak} ngày`;
+      document.querySelector('#progressSummaryLabel').textContent=`${summary.completedLessons}/${summary.totalLessons} bài`;
+      const sideBtn=document.querySelector('#sideProgressBtn');
+      if(sideBtn){
+        sideBtn.classList.toggle('active',state.lesson===null);
+        document.querySelector('#sideProgressPct').textContent=`${pct}%`;
+      }
+    }
+    function renderLessonButtons(lessons,deckIndex,start=0){
+      const deckTitle=decks[deckIndex].title;
+      return lessons.map((l,i)=>{
+        const li=start+i;
+        const count=l.cards?.length??(l.type==='grammar'?1:0);
+        const entry=progress.getLessonProgress(deckTitle,l.name);
+        const done=Boolean(entry?.completed);
+        const seenCount=l.cards&&entry?.seenCards?Math.min(l.cards.length,entry.seenCards.length):0;
+        const started=!done&&Boolean(seenCount>0||entry?.quizAttempts>0||entry?.studiedAt);
+        const status=done?'<span class="lesson-status done" title="Đã hoàn thành">✓</span>':started?'<span class="lesson-status active" title="Đang học">•</span>':'';
+        const countLabel=l.cards&&seenCount>0&&!done?`${seenCount}/${count}`:count;
+        return `<button class="lesson ${state.deck===deckIndex&&state.lesson===li?'selected':''}" data-lesson="${deckIndex},${li}">${status}<span>${esc(l.name)}</span><span class="lesson-count">${countLabel}</span></button>`;
+      }).join('');
+    }
+    function renderGroupedLessons(deck,deckIndex){if(!deck.groups)return renderLessonButtons(deck.lessons,deckIndex);let offset=0;return deck.groups.map(group=>{const html=`<div class="lesson-group-title">${esc(group.title)}</div>${renderLessonButtons(group.lessons,deckIndex,offset)}`;offset+=group.lessons.length;return html}).join('')}
+    function renderCourses(){
+      const summary=progress.getSummary(decks);
+      courses.innerHTML=decks.map((d,di)=>{
+        const deckSummary=summary.byDeck[di];
+        return `<section class="course ${state.openDeck===di?'open':''}"><button class="course-head ${state.deck===di&&state.lesson!==null?'active':''}" data-deck="${di}"><span class="course-title">${esc(d.title)}</span><span class="course-count">${deckSummary.completedLessons}/${deckSummary.totalLessons}</span><span class="chevron">⌄</span></button><div class="lesson-list">${renderGroupedLessons(d,di)}</div></section>`;
+      }).join('');
       courses.querySelectorAll('.course-head').forEach(b=>b.onclick=()=>{const n=+b.dataset.deck;state.openDeck=state.openDeck===n?-1:n;renderCourses()});
-      courses.querySelectorAll('.lesson').forEach(b=>b.onclick=()=>{const [d,l]=b.dataset.lesson.split(',').map(Number);state.deck=d;state.lesson=l;state.index=0;state.originalCards=[...(deckLessons(decks[d])[l].cards||[])];state.cards=[...state.originalCards];state.shuffled=false;state.flipped=false;document.querySelector('#sidebar').classList.remove('visible');renderCourses();renderMain()});
+      courses.querySelectorAll('.lesson').forEach(b=>b.onclick=()=>{const [d,l]=b.dataset.lesson.split(',').map(Number);openLesson(d,l)});
+      updateTopProgress();
+    }
+    function openLesson(deckIndex,lessonIndex){
+      const deck=decks[deckIndex],lesson=deckLessons(deck)[lessonIndex];
+      if(!lesson)return;
+      state.deck=deckIndex;state.lesson=lessonIndex;state.openDeck=deckIndex;
+      state.originalCards=[...(lesson.cards||[])];
+      state.cards=[...state.originalCards];
+      state.shuffled=false;state.flipped=false;state.confirmReset=false;
+      const entry=progress.getLessonProgress(deck.title,lesson.name);
+      if(lesson.type==='grammar'){
+        state.index=0;
+        progress.recordLessonOpened(deck.title,lesson.name,1);
+      }else{
+        const resumeIndex=entry&&!entry.completed?Math.min(entry.lastCardIndex||0,Math.max(0,state.cards.length-1)):0;
+        state.index=resumeIndex;
+        if(state.cards.length)progress.recordCardSeen(deck.title,lesson.name,state.cards[state.index][0],state.index,state.originalCards.length);
+      }
+      document.querySelector('#sidebar').classList.remove('visible');
+      renderCourses();renderMain();
+    }
+    function findLessonLocation(deckTitle,lessonName){
+      const di=decks.findIndex(d=>d.title===deckTitle);
+      if(di<0)return null;
+      const li=deckLessons(decks[di]).findIndex(l=>l.name===lessonName);
+      if(li<0)return null;
+      return {di,li,deck:decks[di],lesson:deckLessons(decks[di])[li]};
+    }
+    function renderDashboard(){
+      const summary=progress.getSummary(decks);
+      const overallPct=summary.totalLessons?Math.round(summary.completedLessons/summary.totalLessons*100):0;
+      const resumeLoc=summary.lastSession?.lessonName?findLessonLocation(summary.lastSession.deckTitle,summary.lastSession.lessonName):null;
+      const hasAnyProgress=summary.completedLessons>0||summary.seenCards>0||summary.quizzedLessons>0||summary.byDeck.some(d=>d.courseQuiz);
+      const courseHtml=summary.byDeck.map((deckInfo,di)=>{
+        const pct=deckInfo.totalLessons?Math.round(deckInfo.completedLessons/deckInfo.totalLessons*100):0;
+        const cardNote=deckInfo.totalCards?`Thẻ đã xem: ${deckInfo.seenCards}/${deckInfo.totalCards}`:`${deckInfo.completedLessons}/${deckInfo.totalLessons} bài lý thuyết`;
+        const quizNote=deckInfo.courseQuiz?` · Quiz tổng hợp cao nhất: ${deckInfo.courseQuiz.bestScore}%`:'';
+        return `<div class="course-progress-item"><div class="course-progress-head"><span>${esc(deckInfo.title)}</span><span class="course-progress-pct">${deckInfo.completedLessons}/${deckInfo.totalLessons} bài (${pct}%)</span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="course-progress-meta"><span>${cardNote}${quizNote}</span><div class="course-progress-links"><button class="course-mini-link" type="button" data-open-deck="${di}">Mở bài học →</button><a class="course-mini-link" href="quiz.html?course=${encodeURIComponent(deckInfo.title)}">Làm quiz →</a></div></div></div>`;
+      }).join('');
+      main.innerHTML=`<div class="progress-dashboard"><section class="dashboard-hero"><p class="dashboard-eyebrow">Tiến độ học tập</p><h1 class="dashboard-title">${hasAnyProgress?'Hành trình học của bạn':'Bắt đầu học tiếng Anh nhé!'}</h1><p class="dashboard-subtitle">${hasAnyProgress?`Bạn đã hoàn thành ${summary.completedLessons} trên ${summary.totalLessons} bài học (${overallPct}%). Tiến độ được lưu tự động trên trình duyệt này.`:'Chọn một bài học trong danh sách bên trái để học từ vựng, phát âm IPA, ngữ pháp hoặc làm quiz — tiến độ của bạn sẽ tự động được ghi lại.'}</p><div class="dashboard-actions">${resumeLoc?`<button class="dashboard-primary" id="resumeLessonBtn" type="button">Tiếp tục: ${esc(resumeLoc.lesson.name)} →</button>`:''}<button class="${resumeLoc?'dashboard-secondary':'dashboard-primary'}" id="chooseLesson" type="button">Chọn bài học →</button><a class="dashboard-secondary" href="quiz.html">Làm bài kiểm tra →</a></div></section><section class="stat-grid" aria-label="Thống kê tiến độ"><div class="stat-card"><div class="stat-label">Chuỗi ngày học</div><div class="stat-value">${summary.streak} ngày</div><div class="stat-note">Học hoặc làm quiz mỗi ngày</div></div><div class="stat-card"><div class="stat-label">Bài hoàn thành</div><div class="stat-value">${summary.completedLessons} / ${summary.totalLessons}</div><div class="stat-note">${overallPct}% tổng chương trình</div></div><div class="stat-card"><div class="stat-label">Thẻ đã xem</div><div class="stat-value">${summary.seenCards} / ${summary.totalCards}</div><div class="stat-note">Từ vựng &amp; phát âm IPA</div></div><div class="stat-card"><div class="stat-label">Điểm quiz TB</div><div class="stat-value">${summary.averageBestScore!==null?`${summary.averageBestScore}%`:'—'}</div><div class="stat-note">${summary.quizzedLessons} bài đã kiểm tra</div></div></section><section class="course-progress-card"><h2>Tiến độ theo khóa học</h2><div class="course-progress-list">${courseHtml}</div></section>${hasAnyProgress?`<div class="dashboard-footer"><button class="reset-progress-btn" id="resetProgressBtn" type="button">${state.confirmReset?'Nhấn lần nữa để xác nhận xóa tiến độ':'Đặt lại tiến độ học'}</button></div>`:''}</div>`;
+      document.querySelector('#chooseLesson').onclick=()=>{document.querySelector('#sidebar').classList.add('visible')};
+      if(resumeLoc)document.querySelector('#resumeLessonBtn').onclick=()=>openLesson(resumeLoc.di,resumeLoc.li);
+      main.querySelectorAll('[data-open-deck]').forEach(btn=>btn.onclick=()=>{
+        const di=Number(btn.dataset.openDeck);
+        state.openDeck=di;renderCourses();
+        if(window.innerWidth<=800)document.querySelector('#sidebar').classList.add('visible');
+        else openLesson(di,0);
+      });
+      const resetBtn=document.querySelector('#resetProgressBtn');
+      if(resetBtn)resetBtn.onclick=()=>{
+        if(!state.confirmReset){
+          state.confirmReset=true;
+          resetBtn.textContent='Nhấn lần nữa để xác nhận xóa tiến độ';
+          toast('Nhấn lại nút đặt lại để xác nhận');
+          clearTimeout(resetBtn.timer);
+          resetBtn.timer=setTimeout(()=>{state.confirmReset=false;if(state.lesson===null)renderDashboard()},4000);
+          return;
+        }
+        state.confirmReset=false;
+        progress.reset();
+        renderCourses();renderDashboard();
+        toast('Đã đặt lại toàn bộ tiến độ');
+      };
     }
     function currentLesson(){return state.lesson===null?null:deckLessons(decks[state.deck])[state.lesson]}
+    function lessonQuizHref(deck,lesson){
+      const param=lesson.unit??lesson.name;
+      return `quiz.html?course=${encodeURIComponent(deck.title)}&lesson=${encodeURIComponent(param)}`;
+    }
     function renderGrammar(lesson){
-      main.innerHTML=`<div class="grammar-panel"><header class="grammar-heading"><p class="grammar-eyebrow">Grammar-1 · Bài ${lesson.unit} / 145</p><h1 class="grammar-title">${esc(lesson.name.replace(/^\d+\.\s*/,''))}</h1><p class="grammar-summary">${esc(lesson.theory)}</p></header><section class="grammar-block"><h2>Cấu trúc thường dùng</h2><div class="grammar-pattern">${esc(lesson.pattern)}</div></section><section class="grammar-block"><h2>Ví dụ</h2><p class="grammar-example">${esc(lesson.example.en)}</p><p class="grammar-example-vi">${esc(lesson.example.vi)}</p></section><a class="grammar-quiz-link" href="quiz.html?course=Grammar-1&lesson=${lesson.unit}">Làm bài luyện tập của bài này →</a></div>`;
+      const deck=decks[state.deck],entry=progress.getLessonProgress(deck.title,lesson.name),done=Boolean(entry?.completed);
+      const quizBadge=entry?.bestScore!==null&&entry?.bestScore!==undefined?`<span class="status-pill">Quiz tốt nhất: ${entry.bestScore}%</span>`:'';
+      main.innerHTML=`<div class="grammar-panel"><header class="grammar-heading"><p class="grammar-eyebrow">Grammar-1 · Bài ${lesson.unit} / 145</p><h1 class="grammar-title">${esc(lesson.name.replace(/^\d+\.\s*/,''))}</h1><p class="grammar-summary">${esc(lesson.theory)}</p></header><section class="grammar-block"><h2>Cấu trúc thường dùng</h2><div class="grammar-pattern">${esc(lesson.pattern)}</div></section><section class="grammar-block"><h2>Ví dụ</h2><p class="grammar-example">${esc(lesson.example.en)}</p><p class="grammar-example-vi">${esc(lesson.example.vi)}</p></section><div class="grammar-actions"><a class="grammar-quiz-link" href="${lessonQuizHref(deck,lesson)}">Làm bài luyện tập của bài này →</a><button class="grammar-complete-btn ${done?'completed':''}" id="toggleGrammarDone" type="button">${done?'✓ Đã hoàn thành':'Đánh dấu đã hoàn thành'}</button>${quizBadge}</div></div>`;
+      document.querySelector('#toggleGrammarDone').onclick=()=>{
+        const updated=progress.toggleGrammarCompleted(deck.title,lesson.name);
+        const nowDone=Boolean(updated.lessons[progress.lessonKey(deck.title,lesson.name)]?.completed);
+        renderCourses();renderGrammar(lesson);
+        toast(nowDone?'Đã đánh dấu hoàn thành bài học':'Đã bỏ đánh dấu hoàn thành');
+      };
     }
     function cardMarkup(c){const cardType=currentLesson().type;const vocabulary=cardType==='vocabulary';const phoneme=cardType==='ipa';return `<div class="card-wrap"><article class="flashcard ${state.flipped?'flipped':''}" id="flashcard" role="button" tabindex="0" aria-label="Lật thẻ học"><div class="card-inner"><div class="face front"><h1 class="word">${esc(c[0])}</h1>${vocabulary||phoneme?'':`<p class="jp">${esc(c[1])}</p>`}</div><div class="face back"><div class="meaning-label">${phoneme?'Cách phát âm':'Nghĩa'}</div>${c[1]?`<p class="ipa">/${esc(c[1])}/</p>`:''}<p class="translation">${esc(c[2])}</p><div class="example"><span class="example-label">${phoneme?'Từ ví dụ':'Ví dụ'}</span><div class="example-jp">${esc(c[3])}</div><div class="example-en">${esc(c[4])}</div></div></div></div><div class="card-actions"><button class="sound-control" id="soundBtn" type="button" aria-label="Phát âm từ đang học" title="Nghe phát âm mẫu">◖♪</button><button class="speak-check" id="checkSpeechBtn" type="button" aria-label="Ghi âm và chấm phát âm" title="Ghi âm và chấm mức độ chính xác"><span class="mic-icon" aria-hidden="true">🎙</span><span>Ghi âm &amp; chấm</span></button></div></article></div>`}
     function renderMain(){
+      if(state.lesson===null){renderDashboard();return}
       if(currentLesson()?.type==='grammar'){renderGrammar(currentLesson());return}
-      if(!state.cards.length){main.innerHTML=`<div class="empty"><div class="empty-art">📘</div><h1>Bắt đầu học tiếng Anh nhé!</h1><p>Chọn một bài học trong danh sách để khám phá ngữ pháp tiếng Anh qua ví dụ dễ nhớ.</p><button class="subtle-btn" id="chooseLesson">Chọn bài học <span>→</span></button></div>`;document.querySelector('#chooseLesson').onclick=()=>{document.querySelector('#sidebar').classList.add('visible')};return}
-      const c=state.cards[state.index], total=state.cards.length, title=currentLesson().name;
-      main.innerHTML=`<div class="session-head"><div class="crumb"><b>${title}</b></div></div>${cardMarkup(c)}<div class="pronunciation-result" id="pronunciationResult" aria-live="polite"></div><div class="progress-block"><div class="progress-meta"><span>${state.index+1} / ${total}</span></div><div class="progress-track"><div class="progress-fill" style="width:${(state.index+1)/total*100}%"></div></div></div><div class="nav-row"><button class="nav-btn" id="prevBtn" ${state.index===0?'disabled':''}>←&nbsp; Trước</button><button class="nav-btn shuffle-toggle" id="shuffleBtn" type="button" aria-pressed="${state.shuffled}">${state.shuffled?"Thứ tự gốc":"Đảo thẻ"}</button><button class="nav-btn primary" id="nextBtn">Tiếp theo&nbsp; →</button></div>`;
+      if(!state.cards.length){renderDashboard();return}
+      const c=state.cards[state.index], total=state.cards.length, lesson=currentLesson(), deck=decks[state.deck], title=lesson.name;
+      const entry=progress.getLessonProgress(deck.title,lesson.name);
+      const seenCount=entry?.seenCards?Math.min(total,entry.seenCards.length):1;
+      const done=Boolean(entry?.completed);
+      const quizBadge=entry?.bestScore!==null&&entry?.bestScore!==undefined?`<span class="status-pill">Quiz: ${entry.bestScore}%</span>`:'';
+      main.innerHTML=`<div class="session-head"><div class="crumb"><b>${esc(title)}</b></div><div class="session-meta-pills"><span class="status-pill ${done?'done':''}">${done?'✓ Đã hoàn thành':`Đã xem ${seenCount}/${total} thẻ`}</span>${quizBadge}<a class="subtle-btn" href="${lessonQuizHref(deck,lesson)}" style="text-decoration:none">Làm quiz →</a></div></div>${cardMarkup(c)}<div class="pronunciation-result" id="pronunciationResult" aria-live="polite"></div><div class="progress-block"><div class="progress-meta"><span>Thẻ ${state.index+1} / ${total}</span><span>Đã học ${seenCount}/${total} thẻ</span></div><div class="progress-track"><div class="progress-fill" style="width:${(state.index+1)/total*100}%"></div></div></div><div class="nav-row"><button class="nav-btn" id="prevBtn" ${state.index===0?'disabled':''}>←&nbsp; Trước</button><button class="nav-btn shuffle-toggle" id="shuffleBtn" type="button" aria-pressed="${state.shuffled}">${state.shuffled?"Thứ tự gốc":"Đảo thẻ"}</button><button class="nav-btn primary" id="nextBtn">${state.index===total-1?'Quay lại thẻ đầu':'Tiếp theo&nbsp; →'}</button></div>`;
       document.querySelector('#flashcard').onclick=e=>{if(!e.target.closest('button'))flip()};document.querySelector('#flashcard').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};document.querySelector('#soundBtn').onclick=e=>{e.stopPropagation();speakCurrentCard(c)};document.querySelector('#checkSpeechBtn').onclick=e=>{e.stopPropagation();checkPronunciation(c)};
-      document.querySelector('#prevBtn').onclick=()=>move(-1);document.querySelector('#nextBtn').onclick=()=>move(1);document.querySelector('#shuffleBtn').onclick=toggleShuffle;
+      document.querySelector('#prevBtn').onclick=()=>move(-1);
+      document.querySelector('#nextBtn').onclick=()=>state.index===total-1?jumpTo(0):move(1);
+      document.querySelector('#shuffleBtn').onclick=toggleShuffle;
     }
     function flip(){state.flipped=!state.flipped;document.querySelector('#flashcard')?.classList.toggle('flipped',state.flipped)}
     function toggleShuffle(){
@@ -137,7 +297,10 @@
         if(mixed.every((card,index)=>card===state.originalCards[index]))mixed.push(mixed.shift());
         state.cards=mixed;
       }else state.cards=[...state.originalCards];
-      state.index=0;state.flipped=false;renderMain();
+      state.index=0;state.flipped=false;
+      const lesson=currentLesson();
+      if(lesson&&state.cards.length)progress.recordCardSeen(decks[state.deck].title,lesson.name,state.cards[0][0],state.shuffled?undefined:0,state.originalCards.length);
+      renderCourses();renderMain();
     }
     function pronunciationTarget(card){return currentLesson().type==='ipa'?card[3]:card[0]}
     function speakCurrentCard(card){if(!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(pronunciationTarget(card));utterance.lang='en-US';utterance.rate=.88;window.speechSynthesis.speak(utterance)}
@@ -145,10 +308,23 @@
     function editDistance(a,b){const row=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let diagonal=row[0];row[0]=i;for(let j=1;j<=b.length;j++){const above=row[j];row[j]=Math.min(row[j]+1,row[j-1]+1,diagonal+(a[i-1]===b[j-1]?0:1));diagonal=above}}return row[b.length]}
     function similarity(target,spoken){const a=normalizedSpeech(target),b=normalizedSpeech(spoken);if(!a||!b)return 0;const chars=Math.max(a.length,b.length);const charScore=Math.max(0,1-editDistance(a,b)/chars);const wordsA=a.split(' '),wordsB=b.split(' ');if(wordsA.length===1&&wordsB.length===1)return Math.round(charScore*100);const wordScore=Math.max(0,1-editDistance(wordsA,wordsB)/Math.max(wordsA.length,wordsB.length));return Math.round((wordScore*.7+charScore*.3)*100)}
     function checkPronunciation(card){const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;const result=document.querySelector('#pronunciationResult');if(!SpeechRecognition){result.textContent='Trình duyệt này chưa hỗ trợ nhận dạng giọng nói. Hãy thử Chrome hoặc Edge.';return}const button=document.querySelector('#checkSpeechBtn');const target=pronunciationTarget(card);const recognition=new SpeechRecognition();recognition.lang='en-US';recognition.continuous=false;recognition.interimResults=false;button.disabled=true;button.setAttribute('aria-busy','true');result.textContent=`Đang nghe… Hãy đọc: “${target}”.`;recognition.onresult=event=>{const said=event.results[0][0].transcript;const score=similarity(target,said);const grade=score>=90?'Rất chính xác':score>=75?'Tốt':score>=50?'Gần đúng':'Hãy thử lại';result.innerHTML=`<div class="speech-score"><div class="speech-score-head"><span class="speech-score-title">Điểm độ chính xác</span><span class="speech-score-value">${score}%</span></div><div class="speech-score-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${score}"><div class="speech-score-fill" style="width:${score}%"></div></div><p class="speech-score-feedback">${grade}</p><p class="speech-score-meta">Từ cần đọc: “${esc(target)}”<br>Bạn đọc: “${esc(said)}”</p><small class="speech-score-note">Điểm ước lượng theo độ khớp giữa nội dung nhận dạng và từ mục tiêu.</small></div>`};recognition.onerror=event=>{result.textContent=event.error==='not-allowed'?'Chưa được cấp quyền microphone. Hãy cho phép microphone trong trình duyệt rồi thử lại.':event.error==='no-speech'?'Chưa nghe thấy giọng nói. Hãy thử lại và nói gần microphone hơn.':'Không thể nhận dạng giọng nói lần này. Hãy thử lại.'};recognition.onend=()=>{button.disabled=false;button.removeAttribute('aria-busy')};recognition.start()}
-    function move(dir){state.index=Math.max(0,Math.min(state.cards.length-1,state.index+dir));state.flipped=false;renderMain()}
+    function jumpTo(nextIndex){
+      state.index=Math.max(0,Math.min(state.cards.length-1,nextIndex));
+      state.flipped=false;
+      const lesson=currentLesson();
+      if(lesson&&state.cards.length){
+        progress.recordCardSeen(decks[state.deck].title,lesson.name,state.cards[state.index][0],state.shuffled?undefined:state.index,state.originalCards.length);
+        renderCourses();
+      }
+      renderMain();
+    }
+    function move(dir){jumpTo(state.index+dir)}
+    function showDashboard(){state.lesson=null;state.confirmReset=false;document.querySelector('#sidebar').classList.remove('visible');renderCourses();renderMain()}
     function toast(msg){let t=document.querySelector('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),1800)}
+    document.querySelector('#progressBtn').onclick=showDashboard;
+    document.querySelector('#sideProgressBtn').onclick=showDashboard;
     document.querySelector('#menuBtn').onclick=()=>document.querySelector('#sidebar').classList.add('visible');document.querySelector('#closeMenu').onclick=()=>document.querySelector('#sidebar').classList.remove('visible');
-    document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight'&&state.cards.length)move(1);if(e.key==='ArrowLeft'&&state.cards.length)move(-1);if(e.code==='Space'&&state.cards.length){e.preventDefault();flip()}});
+    document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key==='ArrowRight'&&state.cards.length&&state.lesson!==null)move(1);if(e.key==='ArrowLeft'&&state.cards.length&&state.lesson!==null)move(-1);if(e.code==='Space'&&state.cards.length&&state.lesson!==null){e.preventDefault();flip()}});
     renderCourses();renderMain();
   </script>
 </body>
